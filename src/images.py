@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps, UnidentifiedImageError
 
 from src.detection import HELMET, NO_HELMET, NO_VEST, PERSON, VEST, Detection
+from src.i18n import translate
 from src.safety import COMPLIANT, REVIEW, Worker
 
 MAX_MB = 12
@@ -60,18 +61,27 @@ def quality_notes(image: Image.Image) -> list[str]:
     return notes
 
 
-def annotate(image: Image.Image, detections: list[Detection], workers: list[Worker]) -> Image.Image:
+def overlay_font(size):
+    for name in ("DejaVuSans.ttf", "Arial Unicode.ttf", "Arial.ttf"):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size=size)
+
+
+def annotate(image: Image.Image, detections: list[Detection], workers: list[Worker], locale="en") -> Image.Image:
     output = image.copy()
     draw = ImageDraw.Draw(output)
     scale = max(2, round(max(output.size) / 440))
-    font = ImageFont.load_default(size=max(11, round(max(output.size) / 67)))
+    font = overlay_font(max(11, round(max(output.size) / 67)))
     labels = []
     for worker in workers:
-        labels.append((worker.person.box, f"Worker {worker.worker_id} · {worker.person.confidence:.0%}",
+        labels.append((worker.person.box, f"{translate('Worker', locale)} {worker.worker_id} · {worker.person.confidence:.0%}",
                        WORKER_OVERLAY.get(worker.status, "#ff9f9f")))
     for item in detections:
         if item.label != PERSON:
-            labels.append((item.box, f"{item.label} · {item.confidence:.0%}", OVERLAY[item.label]))
+            labels.append((item.box, f"{translate(item.label, locale)} · {item.confidence:.0%}", OVERLAY[item.label]))
 
     for (x1, y1, x2, y2), _, color in labels:
         draw.rectangle((x1, y1, min(x2, output.width - 1), min(y2, output.height - 1)), outline=color, width=scale)

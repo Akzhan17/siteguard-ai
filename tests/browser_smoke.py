@@ -13,11 +13,17 @@ EVIDENCE = Path(os.getenv("SITEGUARD_TEST_OUTPUT", ROOT / ".runtime" / "screensh
 CHANNEL = os.getenv("SITEGUARD_TEST_CHROME", "chromium")
 
 
+def select_english(page):
+    page.get_by_test_id("stSidebar").get_by_role("combobox").click()
+    page.get_by_role("option", name="English (EN)", exact=True).click()
+
+
 def verify_desktop(browser):
     page = browser.new_page(viewport={"width": 1440, "height": 1050}, accept_downloads=True)
     page.set_default_timeout(20_000)
     page.goto(BASE_URL)
-    expect(page.get_by_role("heading", name="Safety overview")).to_be_visible()
+    select_english(page)
+    expect(page.get_by_role("heading", name="Qorgan-AI", exact=True)).to_be_visible()
     expect(page.get_by_text("No worker data yet")).to_be_visible()
     page.screenshot(path=EVIDENCE / "dashboard.png", full_page=True)
     page.get_by_role("link", name="Start an inspection").click()
@@ -44,7 +50,7 @@ def verify_desktop(browser):
     assert all(d["box"][0] < d["box"][2] and d["box"][1] < d["box"][3] for d in report["detections"])
     page.screenshot(path=EVIDENCE / "inspection.png", full_page=True)
     page.get_by_text("Use a sample", exact=True).click()
-    page.get_by_role("combobox").click()
+    page.locator(".st-key-upload_panel").get_by_role("combobox").click()
     page.get_by_role("option", name="Earthworks").click()
     expect(analyze).to_be_enabled()
     analyze.click()
@@ -71,11 +77,11 @@ def verify_desktop(browser):
     page.get_by_text("Confirm removal from history", exact=True).click()
     page.get_by_role("button", name="Delete inspection").click()
     expect(page.get_by_text("blank.png", exact=True)).to_have_count(0)
-    page.get_by_test_id("stSidebarNav").get_by_text("Dashboard", exact=True).click()
+    page.get_by_test_id("stSidebarNav").get_by_text("Overview", exact=True).click()
     expect(page.get_by_text("Worker safety status", exact=True)).to_be_visible()
     expect(page.get_by_test_id("stPlotlyChart")).to_have_count(2)
     page.screenshot(path=EVIDENCE / "dashboard-populated.png", full_page=True)
-    page.get_by_role("link", name="About SiteGuard AI").click()
+    page.get_by_role("link", name="About Qorgan-AI").click()
     expect(page.get_by_role("heading", name="How the AI works")).to_be_visible()
     expect(page.get_by_test_id("stException")).to_have_count(0)
     page.close()
@@ -84,11 +90,11 @@ def verify_desktop(browser):
 def verify_mobile(browser):
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(BASE_URL)
-    expect(mobile.get_by_role("heading", name="Safety overview")).to_be_visible()
+    expect(mobile.get_by_role("heading", name="Qorgan-AI", exact=True)).to_be_visible()
     mobile.screenshot(path=EVIDENCE / "mobile.png", full_page=True)
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    mobile.get_by_role("link", name="Start an inspection").click()
-    expect(mobile.get_by_role("heading", name="AI inspection", exact=True)).to_be_visible()
+    mobile.get_by_role("link", name="Тексеруді бастау").click()
+    expect(mobile.get_by_role("heading", name="ЖИ тексеруі", exact=True)).to_be_visible()
     assert mobile.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     mobile.close()
 

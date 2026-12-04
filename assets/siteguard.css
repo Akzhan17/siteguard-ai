@@ -158,3 +158,16 @@
 @media (max-width: 640px) {
   .sg-metrics:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Qorgan-AI uses teal for actions and keeps warning tones for risk. */
+.sg-brand em, .sg-kicker { color: #83e1c6; }
+.sg-mark { background: #69c7ac; border-color: #9ee8d3; }
+.sg-shield::after { border-color: #b9f3e2; }
+.sg-region span { background: #69c7ac; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: #263c37; color: #a4ebd8; }
+[data-testid="stBaseButton-primary"], .st-key-dashboard_hero [data-testid="stPageLink-NavLink"] {
+  background: #8cdec7; border-color: #8cdec7; color: #142620;
+}
+[data-testid="stBaseButton-primary"]:hover, .st-key-dashboard_hero [data-testid="stPageLink-NavLink"]:hover {
+  background: #b8f1e1; border-color: #b8f1e1; color: #142620;
+}

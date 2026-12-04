@@ -1,6 +1,6 @@
 [server]
 headless = true
-maxUploadSize = 12
+maxUploadSize = 48
 fileWatcherType = "none"
 
 [browser]
@@ -12,7 +12,7 @@ showErrorDetails = "none"
 
 [theme]
 base = "dark"
-primaryColor = "#ffad78"
+primaryColor = "#8cdec7"
 backgroundColor = "#202327"
 secondaryBackgroundColor = "#2a2e33"
 textColor = "#f0f2f4"

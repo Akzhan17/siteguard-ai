@@ -6,7 +6,7 @@ from src.reports import make_report
 from src.safety import assess_workers
 
 
-def inspect_image(image, filename, threshold):
+def inspect_image(image, filename, threshold, locale="en"):
     started = perf_counter()
     model = load_model()
     notes = quality_notes(image)
@@ -14,4 +14,4 @@ def inspect_image(image, filename, threshold):
     workers = assess_workers(detections, image.size, quality_ok=not notes)
     report = make_report(filename, image.size, threshold, model, detections, workers, notes,
                          perf_counter() - started)
-    return report, annotate(image, detections, workers)
+    return report, annotate(image, detections, workers, locale)

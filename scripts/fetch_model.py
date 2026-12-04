@@ -1,4 +1,4 @@
-"""Fetch and verify SiteGuard AI's public, pinned checkpoint."""
+"""Fetch and verify Qorgan-AI's public, pinned checkpoint."""
 import hashlib
 import os
 from pathlib import Path

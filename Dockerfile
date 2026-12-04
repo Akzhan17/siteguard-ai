@@ -9,19 +9,20 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     YOLO_CONFIG_DIR=/home/siteguard/.config \
     MPLCONFIGDIR=/home/siteguard/.config/matplotlib
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libgl1 libglib2.0-0 \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates fonts-dejavu-core libgl1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd -m -u 1000 siteguard
 
 WORKDIR /app
 COPY requirements.txt .
-RUN python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0 torchvision==0.23.0 \
+RUN python -m pip install --upgrade pip==26.3 setuptools==84.1.0 \
     && python -m pip install -r requirements.txt \
     && python -m pip check
 
 COPY --chown=1000:1000 app.py README.md LICENSE ./
 COPY --chown=1000:1000 .streamlit ./.streamlit
 COPY --chown=1000:1000 assets ./assets
+COPY --chown=1000:1000 docs/evaluation-2026-12-05.json ./docs/evaluation-2026-12-05.json
 COPY --chown=1000:1000 src ./src
 COPY --chown=1000:1000 scripts ./scripts
 RUN mkdir -p /app/models && chown 1000:1000 /app/models

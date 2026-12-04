@@ -102,6 +102,12 @@ def test_scope_status_incident_dedup_and_combined_export(tmp_path):
     assert bundle["risk_assessment"][0]["overdue"]
     assert bundle["equipment_source"] == "simulated"
     assert "overdue inspections" in report_json(bundle)
+    assert not other.confirm_incident(incident["id"], "Review test")
+    with pytest.raises(ValueError, match="reviewer"):
+        site.confirm_incident(incident["id"], " ")
+    assert site.confirm_incident(incident["id"], "Review test")
+    assert not site.confirm_incident(incident["id"], "Second reviewer")
+    assert InspectionStore("site", path).incidents()[0]["review_status"] == "Confirmed"
     site.resolve_incident(incident["id"])
     assert site.incidents()[0]["status"] == "Resolved"
     assert not site.record_incident(report, incident)

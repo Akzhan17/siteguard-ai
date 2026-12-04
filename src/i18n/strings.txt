@@ -1,0 +1,591 @@
+Intelligent Construction Safety & Monitoring Platform|Құрылыс қауіпсіздігі мен мониторингінің зияткерлік платформасы|Интеллектуальная платформа безопасности и мониторинга строительства
+Language|Тіл|Язык
+Overview|Шолу|Обзор
+Safety overview|Қауіпсіздік шолуы|Обзор безопасности
+Kyzylorda Construction Map|Қызылорда құрылыстарының картасы|Карта строительства Кызылорды
+AI Inspection|ЖИ тексеруі|Проверка ИИ
+AI inspection|ЖИ тексеруі|Проверка ИИ
+Danger Zones|Қауіпті аймақтар|Опасные зоны
+Danger zone monitoring|Қауіпті аймақтарды бақылау|Контроль опасных зон
+Equipment Health|Техника жағдайы|Состояние техники
+Equipment health|Техника жағдайы|Состояние техники
+Risk Management|Тәуекелдерді басқару|Управление рисками
+Daily Risk Assessment|Күнделікті тәуекел бағасы|Ежедневная оценка рисков
+Daily risk assessment|Күнделікті тәуекел бағасы|Ежедневная оценка рисков
+Dataset & Model Evaluation|Деректер жиыны және модельді бағалау|Датасеты и оценка модели
+Alerts & Notifications|Дабылдар мен хабарландырулар|Тревоги и уведомления
+Settings|Баптаулар|Настройки
+Safety Reports|Қауіпсіздік есептері|Отчёты по безопасности
+Safety reports|Қауіпсіздік есептері|Отчёты по безопасности
+Inspection History|Тексерулер тарихы|История проверок
+Inspection history|Тексерулер тарихы|История проверок
+About Qorgan-AI|Qorgan-AI туралы|О Qorgan-AI
+Workspace|Жұмыс кеңістігі|Рабочая область
+Site operations|Нысан жұмыстары|Работы на объекте
+Safety workspace|Қауіпсіздік кеңістігі|Рабочая область безопасности
+Records|Жазбалар|Записи
+Project|Жоба|Проект
+All projects|Барлық жобалар|Все проекты
+Unassigned|Жобаға бекітілмеген|Без проекта
+Registered sites|Тіркелген нысандар|Зарегистрированные объекты
+Completed inspections|Аяқталған тексерулер|Завершённые проверки
+Workers detected|Анықталған жұмысшылар|Обнаруженные рабочие
+Potential PPE violations|ЖҚҚ бойынша ықтимал бұзушылықтар|Возможные нарушения СИЗ
+Active safety incidents|Белсенді қауіпсіздік оқиғалары|Активные инциденты безопасности
+Critical risk issues|Сындарлы тәуекелдер|Критические риски
+Compliance ratio|Сәйкестік үлесі|Доля соответствия
+Worker safety status|Жұмысшылар қауіпсіздігі|Безопасность работников
+Inspection activity|Тексеру белсенділігі|Активность проверок
+Recent safety events|Соңғы қауіпсіздік оқиғалары|Недавние события безопасности
+Recent inspections|Соңғы тексерулер|Последние проверки
+Open risk distribution|Ашық тәуекелдердің таралуы|Распределение открытых рисков
+Inspection summary|Тексеру қорытындысы|Итоги проверок
+Images analyzed|Талданған суреттер|Проверенные изображения
+Compliant workers|Талапқа сай жұмысшылар|Рабочие, соблюдающие требования
+Start an inspection|Тексеруді бастау|Начать проверку
+Select an image|Суретті таңдаңыз|Выберите изображение
+Image source|Сурет көзі|Источник изображения
+Upload a photo|Сурет жүктеу|Загрузить фото
+Use a sample|Үлгіні пайдалану|Использовать пример
+Use latest AI inspection|Соңғы ЖИ тексеруін пайдалану|Использовать последнюю проверку ИИ
+Construction photo|Құрылыс суреті|Фото стройплощадки
+Sample photograph|Үлгі сурет|Фото для примера
+Confidence threshold|Сенімділік шегі|Порог уверенности
+Analyze Safety|Қауіпсіздікті талдау|Проверить безопасность
+Image preview|Суретті алдын ала қарау|Предпросмотр изображения
+Inspection results|Тексеру нәтижелері|Результаты проверки
+Original photo|Бастапқы сурет|Исходное фото
+AI annotations|ЖИ белгілері|Разметка ИИ
+Download annotated image|Белгіленген суретті жүктеу|Скачать изображение с разметкой
+Download JSON report|JSON есебін жүктеу|Скачать отчёт JSON
+Download safety report|Қауіпсіздік есебін жүктеу|Скачать отчёт по безопасности
+Detection confidence and bounding boxes|Анықтау сенімділігі және жақтаулар|Уверенность и границы обнаружения
+Detection|Анықтау|Обнаружение
+Confidence|Сенімділік|Уверенность
+Worker assessment|Жұмысшыны бағалау|Оценка работника
+Workers|Жұмысшылар|Рабочие
+Worker|Жұмысшы|Рабочий
+Person|Адам|Человек
+Helmet|Дулыға|Каска
+Helmets|Дулығалар|Каски
+Safety vest|Қорғаныш кеудешесі|Сигнальный жилет
+Safety vests|Қорғаныш кеудешелері|Сигнальные жилеты
+No helmet|Дулығасыз|Без каски
+No safety vest|Кеудешесіз|Без жилета
+Compliant|Талапқа сай|Соответствует
+Missing helmet|Дулыға анықталмады|Каска отсутствует
+Missing safety vest|Кеудеше анықталмады|Жилет отсутствует
+Missing both|Екеуі де анықталмады|Оба элемента отсутствуют
+Needs manual review|Қолмен тексеру қажет|Требуется ручная проверка
+Potential violations|Ықтимал бұзушылықтар|Возможные нарушения
+Manual review|Қолмен тексеру|Ручная проверка
+Detected|Анықталды|Обнаружено
+Uncertain|Белгісіз|Неопределённо
+Potentially missing|Болмауы мүмкін|Возможно отсутствует
+Open inspection|Тексеруді ашу|Открыть проверку
+Compare inspections|Тексерулерді салыстыру|Сравнить проверки
+Remove this inspection|Осы тексеруді жою|Удалить эту проверку
+Confirm removal from history|Тарихтан жоюды растау|Подтвердить удаление из истории
+Delete inspection|Тексеруді жою|Удалить проверку
+Zone photo|Аймақ суреті|Фото зоны
+Polygon vertices|Көпбұрыш төбелері|Вершины полигона
+Detect workers|Жұмысшыларды анықтау|Обнаружить рабочих
+Show coordinate grid|Координаттар торын көрсету|Показать координатную сетку
+Workers inside zone|Аймақтағы жұмысшылар|Рабочие внутри зоны
+Detected workers|Анықталған жұмысшылар|Обнаруженные рабочие
+Record incident|Оқиғаны тіркеу|Записать событие
+Incident register|Оқиғалар тізілімі|Журнал событий
+Mark resolved|Шешілді деп белгілеу|Отметить устранённым
+Active|Белсенді|Активный
+Recorded|Тіркелген|Зафиксированный
+Resolved|Шешілген|Устранён
+Pending Review|Тексеру күтілуде|Ожидает проверки
+Open|Ашық|Открыт
+In Progress|Орындалуда|В работе
+Rejected|Қабылданбады|Отклонён
+Pending|Күтілуде|Ожидает
+In progress|Орындалуда|В работе
+Inspected|Тексерілген|Проверен
+Closed|Жабық|Закрыт
+Critical|Сындарлы|Критический
+High|Жоғары|Высокий
+Medium|Орташа|Средний
+Moderate|Орташа|Умеренный
+Low|Төмен|Низкий
+Normal|Қалыпты|Норма
+Watch|Бақылау|Наблюдение
+Service review|Техникалық тексеру|Требуется обслуживание
+Add a risk issue|Тәуекел қосу|Добавить риск
+Description|Сипаттама|Описание
+Hazard category|Қауіп санаты|Категория опасности
+Severity|Ауырлық|Тяжесть
+Likelihood|Ықтималдық|Вероятность
+Probability|Ықтималдық|Вероятность
+Exposure|Әсер ету|Воздействие
+Inspection status|Тексеру күйі|Статус проверки
+Due date|Мерзімі|Срок
+Save issue|Мәселені сақтау|Сохранить риск
+Risk register|Тәуекелдер тізілімі|Реестр рисков
+Update inspection status|Тексеру күйін жаңарту|Обновить статус проверки
+Risk issue|Тәуекел мәселесі|Карточка риска
+New status|Жаңа күй|Новый статус
+Update status|Күйді жаңарту|Обновить статус
+Critical issues|Сындарлы мәселелер|Критические проблемы
+High-risk issues|Жоғары тәуекелдер|Риски высокого уровня
+Overdue inspections|Кешіктірілген тексерулер|Просроченные проверки
+Crane|Кран|Кран
+Bulldozer|Бульдозер|Бульдозер
+Excavator|Экскаватор|Экскаватор
+Engine temperature|Қозғалтқыш температурасы|Температура двигателя
+Oil pressure|Май қысымы|Давление масла
+Hydraulic pressure|Гидравлика қысымы|Давление гидравлики
+Vibration|Діріл|Вибрация
+Engine hours|Қозғалтқыш сағаттары|Моточасы
+Operating hours|Жұмыс сағаттары|Часы работы
+Battery voltage|Аккумулятор кернеуі|Напряжение аккумулятора
+Fuel consumption|Отын шығыны|Расход топлива
+Summary recommendations|Қорытынды ұсыныстар|Итоговые рекомендации
+Include AI inspection|ЖИ тексеруін қосу|Включить проверку ИИ
+Detection results|Анықтау нәтижелері|Результаты обнаружения
+Safety incidents|Қауіпсіздік оқиғалары|Инциденты безопасности
+Risk assessment|Тәуекелді бағалау|Оценка рисков
+Equipment|Техника|Техника
+Category|Санат|Категория
+Status|Күй|Статус
+Name|Атауы|Название
+Location|Орналасқан жері|Местоположение
+Address|Мекенжай|Адрес
+Source|Дереккөз|Источник
+Official source|Ресми дереккөз|Официальный источник
+Search by project name|Жоба атауымен іздеу|Поиск по названию проекта
+Project profile|Жоба профилі|Профиль проекта
+Register or edit a project|Жобаны тіркеу немесе өңдеу|Добавить или изменить проект
+Save project|Жобаны сақтау|Сохранить проект
+Contractor|Мердігер|Подрядчик
+Verification|Растау|Проверка сведений
+Verified|Расталған|Подтверждено
+Unverified|Расталмаған|Не подтверждено
+Unknown|Белгісіз|Неизвестно
+Planned|Жоспарланған|Запланирован
+Under construction|Құрылысы жүріп жатыр|Строится
+Completed|Аяқталған|Завершён
+Healthcare|Денсаулық сақтау|Здравоохранение
+Residential|Тұрғын үй|Жилое строительство
+Roads|Жолдар|Дороги
+Bridges|Көпірлер|Мосты
+Public buildings|Қоғамдық ғимараттар|Общественные здания
+Commercial|Коммерциялық|Коммерческое строительство
+Other infrastructure|Басқа инфрақұрылым|Другая инфраструктура
+Upload video|Бейне жүктеу|Загрузить видео
+Submit video|Бейнені жіберу|Отправить видео
+Refresh status|Күйді жаңарту|Обновить статус
+Demo video|Көрсетілім бейнесі|Демонстрационное видео
+Camera|Камера|Камера
+Start camera|Камераны қосу|Включить камеру
+Stop camera|Камераны тоқтату|Выключить камеру
+Analyze frame|Кадрды талдау|Проверить кадр
+Camera offline|Камера өшірулі|Камера отключена
+Camera connected|Камера қосылды|Камера подключена
+Live|Тікелей бақылау|Оперативный мониторинг
+Working at height|Биікте жұмыс|Работа на высоте
+Lifting operations|Жүк көтеру|Подъёмные работы
+Mobile equipment|Мобильді техника|Мобильная техника
+Electrical|Электр қауіпі|Электрические риски
+Excavation|Қазу жұмыстары|Земляные работы
+PPE|ЖҚҚ|СИЗ
+Other|Басқа|Другое
+Manual|Қолмен енгізілген|Ручной ввод
+Hazard|Қауіп|Опасность
+Evidence|Дәлел|Доказательство
+Responsible person|Жауапты тұлға|Ответственный
+Corrective action|Түзету шарасы|Мера устранения
+Deadline|Соңғы мерзім|Крайний срок
+Reviewer|Тексеруші|Проверяющий
+Save review|Тексеруді сақтау|Сохранить проверку
+Propose risk|Тәуекел ұсыну|Предложить риск
+Register equipment|Техниканы тіркеу|Зарегистрировать технику
+Maintenance history|Қызмет көрсету тарихы|История обслуживания
+Assessment history|Бағалау тарихы|История оценок
+Save assessment|Бағалауды сақтау|Сохранить оценку
+Register dataset|Деректер жиынын тіркеу|Зарегистрировать датасет
+Register evaluation|Бағалауды тіркеу|Зарегистрировать оценку
+Dataset version|Деректер жиынының нұсқасы|Версия датасета
+Model version|Модель нұсқасы|Версия модели
+Documentation|Құжаттама|Документация
+Administrator access|Әкімші рұқсаты|Доступ администратора
+Access key|Кіру кілті|Ключ доступа
+Unlock|Ашу|Разблокировать
+Lock workspace|Кеңістікті құлыптау|Заблокировать рабочую область
+Send test notification|Сынақ хабарландыруын жіберу|Отправить тестовое уведомление
+Send selected alert|Таңдалған дабылды жіберу|Отправить выбранное уведомление
+Analytics filters|Талдау сүзгілері|Фильтры аналитики
+Inspection date range|Тексеру күндерінің аралығы|Период проверок
+Open risks|Ашық тәуекелдер|Открытые риски
+Risk trends|Тәуекел үрдістері|Динамика рисков
+Most frequent hazards|Жиі кездесетін қауіптер|Наиболее частые опасности
+Equipment condition distribution|Техника жағдайының таралуы|Распределение состояния техники
+Safety performance by site|Нысандар бойынша қауіпсіздік|Безопасность по объектам
+Central risk register|Бірыңғай тәуекелдер тізілімі|Единый реестр рисков
+Demo workspace · export reports before leaving.|Демо кеңістік. Шығу алдында есептерді жүктеп алыңыз.|Демо-пространство. Скачайте отчёты перед выходом.
+No verified project coordinates match the filters.|Сүзгілерге сәйкес расталған координаттар жоқ.|Нет подтверждённых координат по выбранным фильтрам.
+Public sources and separately managed workspace sites.|Ашық дереккөздер және жұмыс кеңістігіндегі нысандар.|Открытые источники и объекты рабочей области.
+Reported status|Дереккөздегі күй|Статус по источнику
+Coordinate evidence|Координаттар дереккөзі|Источник координат
+Latitude, longitude|Ендік, бойлық|Широта, долгота
+New project|Жаңа жоба|Новый проект
+Project photo|Жоба суреті|Фото объекта
+Risk submitted for review.|Тәуекел тексеруге жіберілді.|Риск направлен на проверку.
+No risk proposals yet.|Тәуекел ұсыныстары әзірге жоқ.|Предложенных рисков пока нет.
+Equipment ID|Техника нөмірі|Идентификатор техники
+Equipment-specific thresholds (JSON)|Техникаға арналған шектер (JSON)|Пороги для конкретной техники (JSON)
+Service interval in hours|Қызмет көрсету аралығы (сағат)|Интервал обслуживания в часах
+Service interval in days|Қызмет көрсету аралығы (күн)|Интервал обслуживания в днях
+Equipment registered.|Техника тіркелді.|Техника зарегистрирована.
+Health score|Жағдай бағасы|Оценка состояния
+Maintenance priority|Қызмет көрсету басымдығы|Приоритет обслуживания
+Visual defects|Көрінетін ақаулар|Видимые дефекты
+Measured parameters|Өлшенген параметрлер|Измеренные параметры
+Human reviewed|Маман тексерді|Проверено специалистом
+Save maintenance record|Қызмет көрсету жазбасын сақтау|Сохранить обслуживание
+Assistance only. Use equipment-specific guidance and qualified mechanical inspection.|Бұл көмекші құрал. Өндіруші нұсқауларын және білікті механикалық тексеруді пайдаланыңыз.|Вспомогательный инструмент. Используйте инструкции производителя и квалифицированный осмотр.
+Dataset statistics (JSON)|Деректер жиынының статистикасы (JSON)|Статистика датасета (JSON)
+Evaluation results (JSON)|Бағалау нәтижелері (JSON)|Результаты оценки (JSON)
+Dataset split|Деректер жиынының бөлігі|Выборка датасета
+Dataset registered.|Деректер жиыны тіркелді.|Датасет зарегистрирован.
+Evaluation registered.|Бағалау тіркелді.|Оценка зарегистрирована.
+No datasets or evaluation results registered.|Деректер жиыны немесе бағалау тіркелмеген.|Нет зарегистрированных датасетов или оценок.
+Language, access and risk classification.|Тіл, рұқсат және тәуекел жіктемесі.|Язык, доступ и классификация рисков.
+Access denied.|Рұқсат берілмеді.|Доступ запрещён.
+Administrator access has not been configured.|Әкімші рұқсаты бапталмаған.|Доступ администратора не настроен.
+Administrator access is required.|Әкімші рұқсаты қажет.|Требуется доступ администратора.
+Save risk thresholds|Тәуекел шектерін сақтау|Сохранить пороги рисков
+Thresholds saved for new proposals.|Шектер жаңа ұсыныстар үшін сақталды.|Пороги сохранены для новых предложений.
+Review recommendations|Ұсыныстарды қарау|Рассмотреть рекомендации
+Recorded video inspection|Жазылған бейнені тексеру|Анализ записанного видео
+Recorded video requires administrator access and a configured inference service.|Бейне үшін әкімші рұқсаты және бапталған талдау қызметі қажет.|Для видео нужны права администратора и настроенный сервис анализа.
+Analysis mode|Талдау режимі|Режим анализа
+Video inspection|Бейне тексеруі|Проверка видео
+Video totals count frame observations. Unique workers and compliance rates are unavailable.|Жиынтықтар кадрлардағы анықтауларды есептейді. Бірегей жұмысшылар мен сәйкестік үлесі есептелмейді.|Итоги учитывают наблюдения в кадрах. Уникальные работники и доля соответствия не рассчитываются.
+Load annotated video|Белгіленген бейнені ашу|Загрузить размеченное видео
+Download annotated video|Белгіленген бейнені жүктеу|Скачать размеченное видео
+Reviewed risks and Telegram delivery history.|Тексерілген тәуекелдер және Telegram жіберілім тарихы.|Проверенные риски и история доставки Telegram.
+Sent at|Жіберілген уақыт|Время отправки
+Sent|Жіберілді|Отправлено
+Failed|Сәтсіз|Ошибка
+Sending|Жіберілуде|Отправляется
+queued|Кезекте|В очереди
+running|Өңделуде|Обрабатывается
+complete|Аяқталды|Завершено
+failed|Сәтсіз|Ошибка
+Save observation|Бақылауды сақтау|Сохранить наблюдение
+Operations update when refreshed.|Операциялық деректер жаңарту кезінде көрсетіледі.|Операционные данные обновляются по запросу.
+Prerecorded demo slideshow|Алдын ала жазылған демо-слайдтар|Демонстрационное слайд-шоу в записи
+Observation saved|Бақылау сақталды|Наблюдение сохранено
+Camera access unavailable.|Камераға қолжетімділік жоқ.|Доступ к камере недоступен.
+The inference service is unavailable.|Талдау қызметі қолжетімсіз.|Сервис анализа недоступен.
+Simulated equipment samples|Техниканың модельдік мысалдары|Симуляция показаний техники
+Inspection history is unavailable. You can still run an inspection and download the report.|Тексеру тарихы қолжетімсіз. Тексеру жүргізіп, есепті жүктей аласыз.|История недоступна. Можно выполнить проверку и скачать отчёт.
+Screen a construction photo for workers, helmets and safety vests.|Суреттен жұмысшыларды, дулығалар мен кеудешелерді анықтаңыз.|Найдите на фото рабочих, каски и сигнальные жилеты.
+Check whether detected workers overlap a marked area in a photo.|Анықталған жұмысшылардың белгіленген аймаққа кіргенін тексеріңіз.|Проверьте, находятся ли обнаруженные рабочие в отмеченной зоне.
+Open, compare or remove saved inspection reports.|Сақталған есептерді ашыңыз, салыстырыңыз немесе жойыңыз.|Открывайте, сравнивайте и удаляйте сохранённые отчёты.
+Export inspection evidence and a snapshot of the workspace.|Тексеру дәлелдерін және жұмыс кеңістігінің күйін жүктеңіз.|Выгрузите доказательства проверки и снимок рабочей области.
+Record hazards, prioritize corrective actions and track inspection deadlines.|Қауіптерді тіркеп, шаралардың басымдығын және мерзімін қадағалаңыз.|Регистрируйте опасности и отслеживайте приоритет мер и сроки.
+Compare sample sensor readings with demonstration thresholds.|Үлгі көрсеткіштерін көрсетілім шектерімен салыстырыңыз.|Сравните демонстрационные показания с порогами.
+Registered statistics and measured evaluation results.|Тіркелген статистика және өлшенген бағалау нәтижелері.|Зарегистрированная статистика и измеренные результаты оценки.
+Submit inspection|Тексеруді жіберу|Отправить проверку
+Retry saving|Сақтауды қайталау|Повторить сохранение
+View inspection history|Тексерулер тарихын қарау|Посмотреть историю проверок
+Go to AI Inspection|ЖИ тексеруіне өту|Перейти к проверке ИИ
+No saved inspections|Сақталған тексерулер жоқ|Нет сохранённых проверок
+No open risks|Ашық тәуекелдер жоқ|Нет открытых рисков
+Inspection|Тексеру|Проверка
+Inspections|Тексерулер|Проверки
+Flagged workers|Тексеруге белгіленген жұмысшылар|Работники, отмеченные для проверки
+Overdue|Мерзімі өткен|Просрочено
+Score|Ұпай|Балл
+Priority|Басымдық|Приоритет
+Due|Мерзім|Срок
+Issue|Мәселе|Проблема
+Sensor|Датчик|Датчик
+Sample reading|Үлгілік көрсеткіш|Пример показания
+Result|Нәтиже|Результат
+Below limit|Шектен төмен|Ниже предела
+Above limit|Шектен жоғары|Выше предела
+Within range|Ауқым ішінде|В пределах диапазона
+Context only|Анықтама үшін|Для справки
+Simulated equipment status|Модельдік техника күйі|Смоделированное состояние техники
+Evidence could not be saved.|Дәлелді сақтау мүмкін болмады.|Не удалось сохранить доказательство.
+Configure private storage before uploading evidence.|Дәлел жүктемес бұрын жабық қойманы баптаңыз.|Настройте закрытое хранилище перед загрузкой доказательств.
+Enter a valid dataset metadata file.|Деректер жиыны метадеректерінің дұрыс файлын таңдаңыз.|Выберите корректный файл метаданных датасета.
+Enter measured metric values and their source.|Өлшенген көрсеткіштерді және дереккөзін енгізіңіз.|Укажите измеренные показатели и их источник.
+Enter valid equipment details and ranges.|Техника деректерін және дұрыс ауқымдарды енгізіңіз.|Введите корректные данные и диапазоны техники.
+Choose a valid transition and enter the reviewer name.|Дұрыс күйді таңдап, тексерушінің атын енгізіңіз.|Выберите допустимый переход и укажите проверяющего.
+Assign a responsible person, corrective action and deadline.|Жауапты тұлғаны, түзету шарасын және мерзімді белгілеңіз.|Назначьте ответственного, корректирующую меру и срок.
+Source evidence is required.|Дереккөз дәлелі қажет.|Нужно указать доказательство.
+Enter a valid risk source, hazard and description.|Тәуекелдің дереккөзін, қаупін және сипаттамасын енгізіңіз.|Укажите источник риска, опасность и описание.
+Risk thresholds must be increasing and within 2–25.|Тәуекел шектері өсуі және 2–25 ауқымында болуы керек.|Пороги риска должны возрастать и быть в диапазоне 2–25.
+Show private evidence|Жабық дәлелді көрсету|Показать закрытое доказательство
+Evidence could not be opened.|Дәлелді ашу мүмкін болмады.|Не удалось открыть доказательство.
+Have a qualified mechanic verify the recorded visual defects.|Тіркелген ақауларды білікті механик тексерсін.|Поручите механику проверить зафиксированные дефекты.
+Verify abnormal readings against the machine procedure and repeat measurements.|Әдеттен тыс көрсеткіштерді нұсқаулықпен салыстырып, өлшеуді қайталаңыз.|Сверьте отклонения с инструкцией и повторите измерения.
+Review the maintenance schedule and arrange the due service.|Қызмет кестесін тексеріп, мерзімі келген қызметті ұйымдастырыңыз.|Проверьте график и организуйте обслуживание.
+Continue the documented equipment inspection schedule.|Техника тексеруінің тіркелген кестесін жалғастырыңыз.|Продолжайте осмотры по утверждённому графику.
+PPE + Danger zone|ЖҚҚ және қауіпті аймақ|СИЗ и опасная зона
+GeoJSON boundary or route|GeoJSON шекарасы немесе бағыты|Граница или маршрут GeoJSON
+Equipment photo|Техника суреті|Фото техники
+2D photo demonstration only. It uses the bottom center of each YOLO person box as a foot point. It cannot predict crane fall zones or measure on-site distance.|Бұл 2D көрсетілім. Аяқ нүктесі ретінде YOLO адам жақтауының төменгі ортасы алынады. Нақты қашықтық пен кранның құлау аймағы есептелмейді.|Это демонстрация в 2D. За положение ног берётся центр нижней границы рамки YOLO. Реальные расстояния и зоны падения крана не рассчитываются.
+An unchanged alert or cooldown prevented delivery.|Дабыл өзгермеді немесе жіберу аралығы аяқталмады.|Уведомление не отправлено из-за дубликата или интервала ожидания.
+Analyze a construction photo to create your first report.|Алғашқы есеп үшін құрылыс суретін талдаңыз.|Проанализируйте фото стройплощадки, чтобы создать первый отчёт.
+Analyzing workers and protective equipment…|Жұмысшылар мен қорғаныш құралдары талдануда…|Анализируем работников и защитное снаряжение…
+Check the input and configured storage, then retry.|Енгізілген деректер мен қойма баптауларын тексеріп, қайталаңыз.|Проверьте данные и настройки хранилища, затем повторите.
+Completed inspections will appear here.|Аяқталған тексерулер осында көрсетіледі.|Здесь появятся завершённые проверки.
+Enter the maintenance work and technician.|Қызмет көрсету жұмысын және маманды енгізіңіз.|Укажите выполненную работу и специалиста.
+Events appear after an inspection or incident is saved.|Тексеру немесе оқиға сақталғаннан кейін жазбалар көрсетіледі.|События появятся после сохранения проверки или инцидента.
+Incident recorded.|Оқиға тіркелді.|Событие зарегистрировано.
+Missing PPE indicates a potential violation. Verify flags and uncertain results on site.|ЖҚҚ-ның болмауы ықтимал бұзушылықты білдіреді. Нәтижелерді нысанда тексеріңіз.|Отсутствие СИЗ указывает на возможное нарушение. Проверьте отметки на месте.
+No detected worker foot points are inside this polygon.|Анықталған жұмысшылардың аяқ нүктелері бұл аймақта жоқ.|Точки ног обнаруженных работников вне этого полигона.
+No workers were detected. Use a closer, well-lit photo for a worker-level assessment.|Жұмысшылар анықталмады. Жақыннан және жақсы жарықпен түсірілген суретті пайдаланыңыз.|Рабочие не обнаружены. Используйте более близкое и хорошо освещённое фото.
+Public demo history is scoped to this live browser session.|Демо тарихы осы браузер сеансына ғана қолжетімді.|История демо доступна только в текущем сеансе браузера.
+Recorded danger-zone warnings appear here.|Тіркелген қауіпті аймақ ескертулері осында көрсетіледі.|Здесь отображаются зарегистрированные предупреждения об опасных зонах.
+Risk issue saved.|Тәуекел сақталды.|Риск сохранён.
+Run an AI inspection to include detection evidence. A workspace-only report is available now.|Анықтау дәлелін қосу үшін ЖИ тексеруін іске қосыңыз. Жұмыс кеңістігі есебі қазір қолжетімді.|Выполните проверку ИИ для добавления доказательств. Сводный отчёт уже доступен.
+Running YOLO on the photo…|YOLO суретті талдауда…|YOLO анализирует фотографию…
+Sample photos are unavailable. Switch to Upload a photo and choose a JPG or PNG.|Үлгі суреттері қолжетімсіз. JPG немесе PNG суретін жүктеңіз.|Демонстрационные фото недоступны. Загрузите JPG или PNG.
+Save two inspections to compare worker counts and PPE outcomes.|Салыстыру үшін екі тексеруді сақтаңыз.|Сохраните две проверки для сравнения численности и результатов по СИЗ.
+Score each factor from 1 (lowest) to 5 (highest).|Әр факторды 1-ден (ең төмен) 5-ке (ең жоғары) дейін бағалаңыз.|Оцените каждый фактор от 1 (минимум) до 5 (максимум).
+Scores show model confidence for individual detections.|Ұпай әр анықтаудың модельдік сенімділігін көрсетеді.|Оценки отражают уверенность модели по каждому обнаружению.
+Select a photo to preview the polygon.|Көпбұрышты көру үшін суретті таңдаңыз.|Выберите фото для предварительного просмотра полигона.
+Simulated data. Readings and thresholds are illustrative. There is no Caterpillar sensor integration or validated predictive maintenance.|Модельдік деректер. Көрсеткіштер мен шектер мысал ретінде берілген. Caterpillar датчиктерімен байланыс және расталған болжамды қызмет көрсету жоқ.|Симулированные данные. Показания и пороги приведены для примера. Интеграции с датчиками Caterpillar и проверенного прогноза обслуживания нет.
+Some workspace records could not be read.|Кейбір жазбаларды оқу мүмкін болмады.|Не удалось прочитать часть записей.
+The incident could not be saved. Please retry.|Оқиғаны сақтау мүмкін болмады. Қайталап көріңіз.|Не удалось сохранить событие. Повторите попытку.
+The incident could not be updated. Please retry.|Оқиғаны жаңарту мүмкін болмады. Қайталап көріңіз.|Не удалось обновить событие. Повторите попытку.
+The inspection is ready. Saving to history failed.|Тексеру дайын. Тарихқа сақтау сәтсіз аяқталды.|Проверка готова. Сохранить её в истории не удалось.
+The issue could not be saved. Please retry.|Тәуекелді сақтау мүмкін болмады. Қайта көріңіз.|Не удалось сохранить риск. Повторите попытку.
+The report could not be deleted. Please retry.|Есепті жою мүмкін болмады. Қайта көріңіз.|Не удалось удалить отчёт. Повторите попытку.
+The risk status could not be updated. Please retry.|Тәуекел күйін жаңарту мүмкін болмады. Қайта көріңіз.|Не удалось обновить статус риска. Повторите попытку.
+This image and threshold have already been analyzed.|Бұл сурет пен шек бұрын талданған.|Это изображение с данным порогом уже проанализировано.
+This polygon has already been recorded for this inspection.|Бұл көпбұрыш осы тексеруге бұрын тіркелген.|Этот полигон уже зарегистрирован для данной проверки.
+Use the grid to locate each corner. Enter X,Y as percentages, one corner per line.|Бұрыштарды тордан табыңыз. Әр жолға X,Y пайыздарын жазыңыз.|Определите углы по сетке. Введите пары X,Y в процентах, по одной на строку.
+Worker outlines show the assessment. Green helmet and blue vest boxes show detected PPE. Coral PPE boxes show possible missing equipment.|Жұмысшы жақтаулары бағалауды көрсетеді. Жасыл дулыға мен көк кеудеше анықталған ЖҚҚ-ны білдіреді. Қызғылт жақтау ықтимал жетіспеушілікті көрсетеді.|Рамка работника показывает итог. Зелёная каска и синий жилет обозначают обнаруженные СИЗ. Коралловая рамка указывает на возможное отсутствие СИЗ.
+YOLO detected no workers. Verify occupancy directly before relying on this photo.|YOLO жұмысшыларды анықтамады. Суретке сүйенбес бұрын аймақты нысанда тексеріңіз.|YOLO не обнаружил работников. Проверьте зону на месте, прежде чем полагаться на фото.
+No worker data yet|Жұмысшылар туралы дерек әлі жоқ|Данных о рабочих пока нет
+No inspections yet|Тексерулер әлі жоқ|Проверок пока нет
+No photo selected|Сурет таңдалмады|Фото не выбрано
+Upload a JPG or PNG, or choose a sample.|JPG не PNG жүктеңіз немесе үлгіні таңдаңыз.|Загрузите JPG или PNG либо выберите пример.
+Worker statuses appear after your first detection.|Жұмысшы күйлері алғашқы анықтаудан кейін көрінеді.|Статусы работников появятся после первого обнаружения.
+Completed inspections are grouped by local date.|Тексерулер жергілікті күн бойынша топталған.|Завершённые проверки сгруппированы по местной дате.
+Risk issues appear here after they are saved.|Тәуекелдер сақталғаннан кейін осында көрсетіледі.|Здесь появятся сохранённые риски.
+Normal = zero flags · Watch = one flag · Service review = two or more flags. Engine hours are shown for context. Values at a limit are within range.|Қалыпты — ауытқу жоқ. Бақылау — бір ауытқу. Техникалық тексеру — екі немесе одан көп ауытқу. Шекке тең мәндер рұқсат етіледі.|Норма — без отклонений. Наблюдение — одно отклонение. Обслуживание — два и более. Граничные значения допустимы.
+Risk score = severity × likelihood × exposure. Low 1–14 · Moderate 15–39 · High 40–74 · Critical 75–125.|Тәуекел ұпайы = ауырлық × ықтималдық × әсер. Төмен 1–14 · Орташа 15–39 · Жоғары 40–74 · Сындарлы 75–125.|Балл риска = тяжесть × вероятность × воздействие. Низкий 1–14 · Умеренный 15–39 · Высокий 40–74 · Критический 75–125.
+A construction safety prototype for Qyzylorda Region, Kazakhstan.|Қазақстанның Қызылорда облысына арналған құрылыс қауіпсіздігі прототипі.|Прототип строительной безопасности для Кызылординской области Казахстана.
+Construction safety, one photo at a time|Құрылыс қауіпсіздігін сурет арқылы тексеру|Проверка безопасности строительства по фото
+How the AI works|ЖИ қалай жұмыс істейді|Как работает ИИ
+The model finds people and PPE. The application matches helmets and vests to worker boxes and flags uncertain observations for review.|Модель адамдар мен ЖҚҚ-ны табады. Қолданба құралдарды жұмысшылармен байланыстырып, белгісіз деректерді тексеруге жібереді.|Модель находит людей и СИЗ. Приложение связывает каски и жилеты с работниками и направляет сомнительные наблюдения на проверку.
+Use the inspection and risk records to support on-site review.|Нысанда тексеру үшін тексерулер мен тәуекелдер жазбаларын пайдаланыңыз.|Используйте записи проверок и рисков для работы на объекте.
+Roadmap|Даму жоспары|План развития
+Field validation, calibrated camera deployments and individually attributable reviewer accounts.|Дала сынақтары, камераларды калибрлеу және жеке тексеруші тіркелгілері.|Полевые испытания, калибровка камер и персональные учётные записи проверяющих.
+PHOTO INSPECTION|СУРЕТТІ ТЕКСЕРУ|ПРОВЕРКА ФОТО
+Upload a site photo to check for helmets and safety vests.|Дулығалар мен кеудешелерді тексеру үшін нысан суретін жүктеңіз.|Загрузите фото объекта для проверки касок и жилетов.
+Workers flagged for follow-up|Қосымша тексеруге белгіленген жұмысшылар|Работники, отмеченные для проверки
+Detections across saved inspections|Сақталған тексерулердегі анықтаулар|Обнаружения в сохранённых проверках
+Flagged for on-site verification|Нысанда тексеруге белгіленген|Отмечено для проверки на месте
+Logged danger-zone incidents|Тіркелген қауіпті аймақ оқиғалары|Зафиксированные события опасной зоны
+Open issues scoring 75 or higher|Бағасы 75 немесе одан жоғары ашық мәселелер|Открытые проблемы с баллом 75 и выше
+Simulated sample fleet|Үлгі техника паркі|Симулированный парк техники
+Helmet and vest detected|Дулыға мен кеудеше анықталды|Обнаружены каска и жилет
+People detected|Адамдар анықталды|Люди обнаружены
+Helmet detections|Анықталған дулығалар|Обнаруженные каски
+Vest detections|Анықталған кеудешелер|Обнаруженные жилеты
+Workers with unresolved status|Күйі белгісіз жұмысшылар|Рабочие с неопределённым статусом
+Boundary points count as inside|Шекара нүктелері ішкі деп саналады|Точки на границе считаются внутренними
+YOLO person detections|YOLO анықтаған адамдар|Люди, обнаруженные YOLO
+Choose a JPG, JPEG or PNG image.|JPG, JPEG немесе PNG суретін таңдаңыз.|Выберите изображение JPG, JPEG или PNG.
+The file is unreadable. Upload a valid JPG, JPEG or PNG image.|Файл оқылмайды. Жарамды JPG, JPEG немесе PNG жүктеңіз.|Файл не читается. Загрузите действительный JPG, JPEG или PNG.
+The image dimensions are too large.|Сурет өлшемдері тым үлкен.|Изображение имеет слишком большие размеры.
+Choose an image with at most 24 megapixels.|24 мегапиксельден аспайтын суретті таңдаңыз.|Выберите изображение не более 24 мегапикселей.
+Polygon vertices must be distinct.|Көпбұрыш төбелері қайталанбауы керек.|Вершины полигона должны быть различными.
+Enter whole-number X,Y percentages, one vertex per line.|Әр жолға бүтін X,Y пайыздарын енгізіңіз.|Введите целые проценты X,Y, по одной вершине на строку.
+Order the vertices around a polygon with no crossing edges.|Көпбұрыш төбелерін қырлары қиылыспайтындай реттеңіз.|Расположите вершины по контуру без пересечения сторон.
+Reviewed open risks|Тексерілген ашық тәуекелдер|Проверенные открытые риски
+Start monitoring|Мониторингті бастау|Начать мониторинг
+Stop monitoring|Мониторингті тоқтату|Остановить мониторинг
+Sampling interval (seconds)|Кадрлар аралығы (секунд)|Интервал кадров (секунды)
+Event cooldown (seconds)|Оқиғаны қайталау аралығы (секунд)|Интервал повторного события (секунды)
+Proposed events in this session|Осы сеанста тексеруге ұсынылған оқиғалар|События для проверки в этом сеансе
+Approximate street location|Көшенің шамамен орналасқан жері|Приблизительное положение улицы
+Hospital with oncology and outpatient facilities.|Онкология және амбулатория бөлімшелері бар аурухана.|Больница с онкологическим и амбулаторным отделениями.
+Outpatient clinic construction reported in the Titov neighbourhood.|Титов шағын ауданында емхана салынып жатқаны хабарланған.|Сообщалось о строительстве поликлиники в микрорайоне Титова.
+Library planned for a collection of 600,000 books.|Кітапхана қоры 600 000 кітапқа жоспарланған.|Библиотека рассчитана на фонд в 600 000 книг.
+New drama theatre reported in Presidential Park.|Президент саябағында жаңа драма театры салынатыны хабарланған.|Сообщалось о новом драматическом театре в Президентском парке.
+Road overpass crossing the railway near Zhankozha Batyr Street.|Жанқожа батыр көшесі маңындағы теміржол үстінен өтетін жол өткелі.|Автодорожный путепровод через железную дорогу у улицы Жанкожа батыра.
+New bypass works reported in the Kyzylorda–Aktobe direction.|Қызылорда–Ақтөбе бағытында айналма жол жұмыстары туралы хабарланған.|Сообщалось о строительстве объездной дороги в направлении Кызылорда–Актобе.
+Pedestrian crossing over the Syr Darya connecting the Astana neighbourhood and Presidential Park.|Сырдария үстінен Астана шағын ауданы мен Президент саябағын жалғайтын жаяу жүргінші өткелі.|Пешеходный переход через Сырдарью между микрорайоном Астана и Президентским парком.
+{count} flagged readings|Шектен шыққан көрсеткіштер саны: {count}|Показаний за пределами диапазона: {count}
+Min|Ең аз|Мин.
+Max|Ең көп|Макс.
+Smart Vision.|Зияткерлік бақылау.|Умное наблюдение.
+Safer Construction.|Қауіпсіз құрылыс.|Безопасное строительство.
+Protected Lives.|Адам өмірін қорғау.|Защита жизни.
+QYZYLORDA REGION, KZ|ҚЫЗЫЛОРДА ОБЛЫСЫ, ҚАЗАҚСТАН|КЫЗЫЛОРДИНСКАЯ ОБЛАСТЬ, КАЗАХСТАН
+12 MB maximum.|Ең көбі 12 МБ.|До 12 МБ.
+Higher thresholds suppress weaker detections and may miss equipment.|Шекті көтергенде сенімділігі төмен нәтижелер көрсетілмейді және кейбір жабдық анықталмай қалуы мүмкін.|Повышение порога скрывает слабые обнаружения и может привести к пропуску снаряжения.
+Select up to four reports|Төрт есепке дейін таңдаңыз|Выберите до четырёх отчётов
+Earthworks|Жер жұмыстары|Земляные работы
+Workers on steel beams|Болат арқалықтардағы жұмысшылар|Рабочие на стальных балках
+Wood framing|Ағаш қаңқа|Деревянный каркас
+Bridge foundation|Көпір іргетасы|Фундамент моста
+Steel erection|Болат құрылымдарды монтаждау|Монтаж металлоконструкций
+Site work in hot weather|Ыстық күндегі құрылыс жұмыстары|Работы на площадке в жару
+Low contrast or extreme exposure may hide protective equipment.|Төмен контраст немесе дұрыс емес экспозиция қорғаныс құралдарын жасыруы мүмкін.|Низкий контраст или сильная засветка могут скрывать средства защиты.
+The photo may be too blurred for reliable PPE screening.|Сурет ЖҚҚ-ны сенімді анықтау үшін тым бұлыңғыр болуы мүмкін.|Снимок может быть слишком размытым для надёжного обнаружения СИЗ.
+Helmet evidence overlaps workers or conflicts.|Дулыға: белгілер бірнеше жұмысшыға сәйкес келеді немесе қайшы.|Каска: признаки относятся к нескольким рабочим или противоречат друг другу.
+Image quality limits the helmet assessment.|Дулыға: сурет сапасы бағалауды шектейді.|Каска: качество снимка ограничивает оценку.
+The helmet region is small or touches the frame edge.|Дулыға: аймақ шағын немесе кадр шетінде.|Каска: область мала или касается края кадра.
+No clear helmet evidence.|Дулыға: анық белгі жоқ.|Каска: нет чётких признаков.
+Safety vest evidence overlaps workers or conflicts.|Кеудеше: белгілер бірнеше жұмысшыға сәйкес келеді немесе қайшы.|Жилет: признаки относятся к нескольким рабочим или противоречат друг другу.
+Image quality limits the safety vest assessment.|Кеудеше: сурет сапасы бағалауды шектейді.|Жилет: качество снимка ограничивает оценку.
+The safety vest region is small or touches the frame edge.|Кеудеше: аймақ шағын немесе кадр шетінде.|Жилет: область мала или касается края кадра.
+No clear safety vest evidence.|Кеудеше: анық белгі жоқ.|Жилет: нет чётких признаков.
+Save proposed camera events|Камера байқаған ықтимал оқиғаларды сақтау|Сохранять предложенные события камеры
+Measured validation results|Валидация кезінде өлшенген нәтижелер|Результаты измерений на валидационной выборке
+This record changed. Reload the page and retry.|Жазба өзгерді. Бетті жаңартып, қайталаңыз.|Запись изменилась. Обновите страницу и повторите.
+Select a valid inspection status.|Тексеру күйін таңдаңыз.|Выберите допустимый статус проверки.
+Enter 3–20 vertices with X and Y percentages between 0 and 100.|3–20 төбе енгізіңіз. X және Y 0–100 пайыз аралығында болуы керек.|Введите от 3 до 20 вершин с X и Y от 0 до 100 процентов.
+Choose a polygon with an area and distinct corners.|Ауданы нөлден үлкен, төбелері әртүрлі көпбұрыш таңдаңыз.|Задайте многоугольник ненулевой площади с различными вершинами.
+Upload exceeds the size limit.|Файл рұқсат етілген көлемнен үлкен.|Размер файла превышает ограничение.
+Checkpoint verification failed. Run python -m scripts.fetch_model to replace it.|Модель файлын тексеру сәтсіз аяқталды. python -m scripts.fetch_model пәрменін орындаңыз.|Проверка весов не пройдена. Выполните python -m scripts.fetch_model.
+Unsupported checkpoint format. Use trusted Ultralytics .pt detection weights.|Модель пішіміне қолдау жоқ. Сенімді Ultralytics .pt файлын пайдаланыңыз.|Формат весов не поддерживается. Используйте доверенный файл Ultralytics .pt.
+PPE checkpoint missing. Run python -m scripts.fetch_model and retry.|ЖҚҚ моделі жоқ. python -m scripts.fetch_model пәрменін орындап, қайталаңыз.|Весов модели СИЗ нет. Выполните python -m scripts.fetch_model и повторите.
+The checkpoint must be a YOLO object detector.|Модель YOLO нысан детекторы болуы керек.|Требуется модель обнаружения объектов YOLO.
+The checkpoint must detect people, helmets and safety vests.|Модель адамдарды, дулығалар мен кеудешелерді анықтауы керек.|Модель должна обнаруживать людей, каски и защитные жилеты.
+The PPE detector could not load. Check the dependencies and checkpoint instructions.|ЖҚҚ моделі жүктелмеді. Тәуелділіктер мен орнату нұсқаулығын тексеріңіз.|Не удалось загрузить модель СИЗ. Проверьте зависимости и инструкции по установке весов.
+The PPE checkpoint could not be downloaded or verified. Check network access and retry.|Модель файлын жүктеу немесе тексеру мүмкін болмады. Желіні тексеріп, қайталаңыз.|Не удалось скачать или проверить веса. Проверьте подключение и повторите.
+Inference failed. Try another photo or restart with SITEGUARD_DEVICE=cpu.|Талдау сәтсіз аяқталды. Басқа суретті қолданыңыз немесе SITEGUARD_DEVICE=cpu параметрімен қайта іске қосыңыз.|Ошибка анализа. Попробуйте другое фото или перезапустите с SITEGUARD_DEVICE=cpu.
+Enter a description of 1–500 characters.|1–500 таңбадан тұратын сипаттама енгізіңіз.|Введите описание длиной от 1 до 500 символов.
+Choose a hazard category, inspection status and due date.|Қауіп санатын, тексеру күйін және мерзімін таңдаңыз.|Выберите категорию опасности, статус и срок проверки.
+Severity, likelihood and exposure must each be between 1 and 5.|Ауырлық, ықтималдық пен әсер мәндері 1–5 аралығында болуы керек.|Тяжесть, вероятность и воздействие должны быть от 1 до 5.
+Enter the project name, category and status.|Жоба атауын, санатын және күйін енгізіңіз.|Укажите название, категорию и статус проекта.
+Enter a valid HTTPS source URL.|Дереккөздің дұрыс HTTPS мекенжайын енгізіңіз.|Введите действительный HTTPS-адрес источника.
+Verified projects require an HTTPS source.|Расталған жобаға HTTPS дереккөзі қажет.|Для подтверждённого проекта требуется источник по HTTPS.
+Probability and severity must be integers from 1 to 5.|Ықтималдық пен ауырлық 1–5 аралығындағы бүтін сандар болуы керек.|Вероятность и тяжесть должны быть целыми числами от 1 до 5.
+Choose supported defects and operational readings.|Тізімнен ақаулар мен жұмыс көрсеткіштерін таңдаңыз.|Выберите дефекты и рабочие показатели из списка.
+Coordinates are outside the valid range.|Координаттар рұқсат етілген аралықтан тыс.|Координаты выходят за допустимый диапазон.
+Coordinates require an HTTPS evidence source.|Координаттарды растайтын HTTPS сілтемесі қажет.|Для координат требуется подтверждающая HTTPS-ссылка.
+Enter nonnegative, finite operational readings.|Нөлден кем емес ақырлы мәндерді енгізіңіз.|Введите конечные неотрицательные значения показателей.
+Configure Telegram before sending notifications.|Хабарлама жіберу үшін Telegram қызметін баптаңыз.|Настройте Telegram перед отправкой уведомлений.
+Only reviewed risks eligible under the alert policy can be sent.|Ескерту ережелеріне сәйкес тек тексерілген тәуекелдер жіберіледі.|Можно отправлять только проверенные риски, соответствующие правилам оповещения.
+Unsupported evidence format.|Дәлел пішіміне қолдау жоқ.|Формат подтверждающего материала не поддерживается.
+Object storage requires an HTTPS endpoint.|Объект қоймасына HTTPS мекенжайы қажет.|Для объектного хранилища требуется HTTPS-адрес.
+Invalid evidence reference.|Дәлелге сілтеме жарамсыз.|Недействительная ссылка на материал.
+Evidence exceeds the download size limit.|Дәлел файлының көлемі тым үлкен.|Размер материала превышает ограничение на скачивание.
+Private evidence storage is unavailable.|Жабық дәлел қоймасы қолжетімсіз.|Закрытое хранилище материалов недоступно.
+Configure the private inference service.|Жабық талдау қызметін баптаңыз.|Настройте закрытый сервис анализа.
+The service response exceeds the download limit.|Қызмет жауабының көлемі шектен асты.|Ответ сервиса превышает допустимый размер.
+Choose a GeoJSON LineString or Polygon.|GeoJSON LineString немесе Polygon таңдаңыз.|Выберите GeoJSON LineString или Polygon.
+The GeoJSON geometry has an unsupported point count.|GeoJSON нүктелерінің саны рұқсат етілген шектен тыс.|Недопустимое количество точек GeoJSON.
+Close each GeoJSON polygon ring.|GeoJSON көпбұрышының әр контурын тұйықтаңыз.|Замкните каждый контур многоугольника GeoJSON.
+GeoJSON positions must contain valid longitude and latitude.|GeoJSON нүктелерінде дұрыс бойлық пен ендік болуы керек.|Точки GeoJSON должны содержать допустимые долготу и широту.
+Enter a reading for each selected parameter.|Әр таңдалған параметрдің мәнін енгізіңіз.|Введите показание для каждого выбранного параметра.
+Geometry requires a coordinate evidence URL and a small GeoJSON file.|Геометрия үшін координаттарды растайтын сілтеме мен шағын GeoJSON файлы қажет.|Для геометрии нужны ссылка на источник координат и небольшой файл GeoJSON.
+Choose an image smaller than 12 MB.|12 МБ-тан кіші суретті таңдаңыз.|Выберите изображение меньше 12 МБ.
+Choose a sharper photo at least 160 pixels on both sides.|Екі өлшемі де кемінде 160 пиксель болатын анық суретті таңдаңыз.|Выберите чёткое фото размером не менее 160 пикселей по каждой стороне.
+Foot point (px)|Аяқ нүктесі (пиксель)|Опорная точка (пиксели)
+Model confidence|Модель сенімділігі|Уверенность модели
+Bounding box (x₁, y₁, x₂, y₂)|Шектеуші жақтау (x₁, y₁, x₂, y₂)|Рамка (x₁, y₁, x₂, y₂)
+{count} detected worker(s) in the polygon.|Көпбұрыш ішінде анықталған жұмысшылар саны: {count}.|Рабочих внутри полигона: {count}.
+{count} detected worker(s) inside or on the boundary. Review the marked area on site.|Аймақ ішінде немесе шекарасында анықталған жұмысшылар саны: {count}. Аймақты нысанда тексеріңіз.|Внутри зоны или на границе обнаружено рабочих: {count}. Проверьте зону на объекте.
+Workspace summary only|Тек жұмыс кеңістігінің қорытындысы|Только сводка рабочего пространства
+Inspection ID|Тексеру нөмірі|Идентификатор проверки
+Enter one X,Y pair per line in perimeter order. Values are percentages from the top-left.|Әр жолға бір X,Y жұбын периметр бойынша енгізіңіз. Мәндер сол жақ жоғарғы бұрыштан пайызбен есептеледі.|Введите по одной паре X,Y на строку в порядке обхода контура. Значения задаются в процентах от левого верхнего угла.
+Verify the potential PPE violations against the photo and on site.|Ықтимал ЖҚҚ бұзушылықтарын суреттен және нысанда тексеріңіз.|Проверьте возможные нарушения применения СИЗ по фото и на объекте.
+Review uncertain detections and obtain a clearer photo if needed.|Күмәнді нәтижелерді тексеріп, қажет болса анығырақ сурет алыңыз.|Проверьте неоднозначные обнаружения и при необходимости сделайте более чёткое фото.
+Review active danger-zone incidents and confirm occupancy on site.|Қауіпті аймақтағы ашық оқиғаларды қарап, адамдардың бар-жоғын нысанда тексеріңіз.|Проверьте активные события опасной зоны и присутствие людей на месте.
+Assign corrective actions for outstanding high and critical risks.|Ашық жоғары және сындарлы тәуекелдерге түзету шараларын тағайындаңыз.|Назначьте меры по открытым высоким и критическим рискам.
+Schedule the overdue inspections and track them to completion.|Мерзімі өткен тексерулерді жоспарлап, аяқталуын бақылаңыз.|Запланируйте просроченные проверки и проследите за их завершением.
+Confirm equipment condition through actual site inspections and manufacturer guidance.|Техниканың күйін нысанда тексеріп, өндіруші нұсқаулығымен салыстырыңыз.|Подтвердите состояние техники осмотром на месте и по руководству изготовителя.
+Verify fall protection and guardrails with the site supervisor.|Биіктіктен құлаудан қорғау құралдары мен қоршауларды нысан басшысымен тексеріңіз.|Проверьте страховку и ограждения с руководителем участка.
+Review the lift plan, access controls and exclusion zone with the lifting supervisor.|Көтеру жоспарын, кіру тәртібін және тыйым салынған аймақты жауапты маманмен тексеріңіз.|Проверьте план подъёма, допуск и зону ограничения с ответственным за подъём.
+Review pedestrian separation and equipment checks with the site team.|Жаяу жүргіншілер жолдарын бөлу мен техниканы тексеру тәртібін талқылаңыз.|Проверьте с бригадой разделение маршрутов пешеходов и осмотры техники.
+Have a qualified person review isolation and access controls.|Білікті маман оқшаулау мен кіру тәртібін тексерсін.|Поручите специалисту проверить изоляцию и допуск.
+Have a competent person inspect the excavation and access controls.|Қазба мен кіру тәртібін құзыретті маман тексерсін.|Поручите специалисту осмотреть выемку и проверить допуск.
+Confirm PPE requirements and verify availability and use on site.|ЖҚҚ талаптарын нақтылап, құралдардың бар-жоғын және қолданылуын тексеріңіз.|Уточните требования к СИЗ и проверьте их наличие и применение на месте.
+Assign a responsible person to verify the hazard and document controls.|Қауіпті тексеріп, шараларды тіркеуге жауапты адамды тағайындаңыз.|Назначьте ответственного за проверку опасности и документирование мер.
+Flagged|Белгіленген|Отмечено
+Vests|Кеудешелер|Жилеты
+validation|Валидация|Валидация
+train|Оқыту|Обучение
+test|Сынақ|Тест
+Construction Digital Solutions|Құрылыстағы цифрлық шешімдер|Цифровые решения для строительства
+Risk issues|Тәуекелдер|Риски
+Service date|Қызмет көрсету күні|Дата обслуживания
+Choose a readable MP4 video up to two minutes long.|Ұзақтығы екі минуттан аспайтын жарамды MP4 бейнесін таңдаңыз.|Выберите читаемое видео MP4 длительностью до двух минут.
+Unsupported video dimensions.|Бейне өлшеміне қолдау жоқ.|Размеры видео не поддерживаются.
+MP4 encoding is unavailable.|MP4 кодтау қолжетімсіз.|Кодирование MP4 недоступно.
+The video contains no readable frames.|Бейнеде оқылатын кадр жоқ.|В видео нет читаемых кадров.
+200-image validation subset|200 суреттен тұратын валидация жиыны|Валидационная выборка из 200 изображений
+Training-data independence could not be established.|Оқыту деректерімен сәйкестік жоқ екені расталмады.|Независимость от обучающих данных не подтверждена.
+All evaluated classes|Бағаланған барлық сыныптар|Все оценённые классы
+Annotations|Аннотациялар|Аннотации
+Precision|Дәлдік|Точность
+Recall|Толықтық|Полнота
+CPU inference per image|CPU-да бір суретті талдау|Инференс на CPU для одного изображения
+Background|Фон|Фон
+Detection confusion matrix|Анықтаудың қателер матрицасы|Матрица ошибок детекции
+True label|Нақты белгі|Истинный класс
+Predicted label|Болжанған белгі|Предсказанный класс
+Performance by class|Сыныптар бойынша көрсеткіштер|Метрики по классам
+Project not found in this workspace.|Жоба осы жұмыс кеңістігінен табылмады.|Проект не найден в этой рабочей области.
+Video upload is busy.|Бейне жүктеу қызметі бос емес.|Сервис загрузки видео занят.
+Location evidence|Орналасу деректері|Подтверждение местоположения
+Verified exact location|Расталған нақты орын|Подтверждённое точное место
+Approximate location|Шамамен орналасқан жер|Приблизительное место
+Unverified location|Орналасқан жері расталмаған|Местоположение не подтверждено
+Titov neighbourhood reference point|Титов шағын ауданының бағдары|Ориентир в микрорайоне Титова
+Source checked|Дереккөз тексерілді|Источник проверен
+Left-bank hospital with oncology and outpatient facilities.|Сол жағалаудағы онкология және емхана бөлімдері бар аурухана.|Больница на левобережье с онкологическим отделением и поликлиникой.
+Library in Presidential Park planned for a collection of 600,000 books.|Президент саябағындағы 600 000 кітапқа арналған кітапхана.|Библиотека в Президентском парке с планируемым фондом в 600 000 книг.
+Construction video|Құрылыс бейнесі|Видео со стройки
+Demo slideshow|Көрсетілім слайдтары|Демонстрационное слайд-шоу
+Prerecorded construction video|Алдын ала жазылған құрылыс бейнесі|Архивное видео со стройки
+Video playback is unavailable.|Бейнені ойнату мүмкін емес.|Воспроизведение видео недоступно.
+Dismiss video job|Бейне тапсырмасын жабу|Скрыть задание обработки видео
+Show saved evidence|Сақталған дәлелді көрсету|Показать сохранённое подтверждение
+The selected project differs from the saved inspection project.|Таңдалған жоба сақталған тексерудің жобасынан өзгеше.|Выбранный проект отличается от проекта сохранённой проверки.
+The selected project differs from the evidence project.|Таңдалған жоба дәлел тіркелген жобадан өзгеше.|Выбранный проект отличается от проекта, указанного в доказательстве.
+Upload timed out.|Файлды жүктеу уақыты аяқталды.|Истекло время загрузки файла.
+Equipment settings|Техника баптаулары|Настройки техники
+Save equipment settings|Техника баптауларын сақтау|Сохранить настройки техники
+Timestamp|Уақыт белгісі|Метка времени
+Sampled frames|Талданған кадрлар|Обработанные кадры
+Detection observations|Анықталған нысандар|Наблюдения детектора
+Timestamp (seconds)|Уақыт белгісі (секунд)|Метка времени (секунды)
+Observations|Бақылаулар|Наблюдения
+PPE observation|ЖҚҚ бойынша бақылау|Наблюдение по СИЗ
+Danger zone occupancy|Қауіпті аймақта адам бар|Присутствие в опасной зоне
+Browser-compatible video encoding failed.|Браузерге үйлесімді бейне кодталмады.|Не удалось закодировать видео для браузера.
+Hydraulic leakage|Гидравликалық сұйықтықтың ағуы|Утечка гидравлической жидкости
+Oil leakage|Майдың ағуы|Утечка масла
+Cracks|Жарықтар|Трещины
+Corrosion|Тоттану|Коррозия
+Damaged tires or tracks|Шиналар не шынжыр табандар зақымдалған|Повреждены шины или гусеницы
+Damaged safety guards|Қорғаныш қаптамалары зақымдалған|Повреждены защитные кожухи
+Visible smoke|Көрінетін түтін|Видимый дым
+Other visible defects|Басқа көрінетін ақаулар|Другие видимые дефекты
+Authentication required.|Аутентификация қажет.|Требуется аутентификация.
+Job not found.|Тапсырма табылмады.|Задание не найдено.
+Image processing is busy.|Сурет өңдеу қызметі бос емес.|Сервис обработки изображений занят.
+Unsupported model or analysis mode.|Модельге не талдау режиміне қолдау көрсетілмейді.|Модель или режим анализа не поддерживается.
+The upload is not an MP4 container.|Жүктелген файл MP4 пішімінде емес.|Загруженный файл не в формате MP4.
+The video result is unavailable.|Бейне нәтижесі қолжетімсіз.|Результат обработки видео недоступен.
+Private inference has not been configured.|Жеке талдау қызметі бапталмаған.|Закрытый сервис анализа не настроен.
+Private evidence could not be saved.|Жеке дәлелді сақтау мүмкін болмады.|Не удалось сохранить закрытое подтверждение.
+The video queue is full. Retry after a job completes.|Бейне кезегі толы. Тапсырма аяқталған соң қайталап көріңіз.|Очередь видео заполнена. Повторите после завершения задания.
+The temporary video is no longer available.|Уақытша бейне енді қолжетімсіз.|Временное видео больше недоступно.
+Unsupported request.|Бұл сұрауға қолдау көрсетілмейді.|Запрос не поддерживается.
+Demo frames cannot be saved as operational observations.|Көрсетілім кадрларын өндірістік бақылау ретінде сақтау мүмкін емес.|Демонстрационные кадры нельзя сохранить как рабочие наблюдения.
+Unsupported media format.|Медиа пішіміне қолдау көрсетілмейді.|Формат файла не поддерживается.
+Upload a nonempty file.|Бос емес файл жүктеңіз.|Загрузите непустой файл.
+Confirmed|Расталды|Подтверждено
+Enter the reviewer name.|Тексерушінің атын енгізіңіз.|Введите имя проверяющего.
+Confirm after review|Тексергеннен кейін растау|Подтвердить после проверки
+Zone observations awaiting review|Тексеруді күтіп тұрған аймақ бақылаулары|Наблюдения в зоне на проверке

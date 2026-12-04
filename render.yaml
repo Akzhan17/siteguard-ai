@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: qorgan-ai-api
+    runtime: docker
+    plan: 1c-2g
+    dockerfilePath: ./deploy/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: QORGAN_API_KEY
+        sync: false
+      - key: QORGAN_DATABASE_URL
+        sync: false
+      - key: QORGAN_STORAGE_URL
+        sync: false
+      - key: QORGAN_STORAGE_BUCKET
+        value: qorgan-evidence
+      - key: QORGAN_STORAGE_TOKEN
+        sync: false
+  - type: web
+    name: qorgan-ai-live
+    runtime: docker
+    plan: 0.5c-512mb
+    dockerfilePath: ./deploy/live.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: QORGAN_AI_URL
+        sync: false
+      - key: QORGAN_API_KEY
+        sync: false
+      - key: QORGAN_LIVE_KEY
+        sync: false

@@ -1,0 +1,39 @@
+# Cloud installation and acceptance
+
+See the current [cloud deployment checklist](CLOUD_DEPLOYMENT_CHECKLIST.md) for reviewed service sizes, pricing and walkthrough.
+
+Use a new, dedicated Supabase project for this procedure. All three processes may run with the developer laptop switched off. Obtain the repository owner's approval before publishing or creating any services. Existing SQLite or PostgreSQL records require a separate, explicitly authorized migration.
+
+## 1. Set up private PostgreSQL and storage
+
+1. Sign in to Supabase, choose **New project**, select the organization and region, generate a database password and save it in a password manager. Wait for provisioning.
+2. In **SQL Editor → New query**, run the contents of `deploy/supabase.sql` once. In a second private SQL Editor query run `ALTER ROLE qorgan_app PASSWORD '<generated-password>';` with a distinct random password. Use a password manager to generate a long alphanumeric password so the URI requires no escaping. Keep this role and its private schema out of the Data API's exposed schemas. Disable the Data API if this dedicated project does not need it. The app uses psycopg.
+3. Open **Connect → Session pooler** and copy the IPv4-compatible URI, including the region-specific host and port. Replace the username prefix `postgres.` with `qorgan_app.`, retaining the project reference after the dot. Use the role password from step 2. Append `?sslmode=verify-full&sslrootcert=system` (psycopg binary with libpq 17+ and provider chain trusted by system roots). If provider CA verification fails, install the Supabase CA on the host and set sslrootcert to its file path. Use the identical URI as `QORGAN_DATABASE_URL` on Streamlit and the API. Fail closed on certificate errors.
+4. In **Storage → New bucket** create `qorgan-evidence`, leave **Public bucket** off, and allow JPEG, PNG and MP4. Set an upload limit appropriate to the project's plan and at least 48 MB for accepted originals. Do not add anonymous read/list/write policies. Under project settings copy the project HTTPS URL and, for this dedicated project, the server-only legacy service_role JWT compatible with the app's Bearer/apikey headers. It bypasses storage RLS. Keep it only in API and Streamlit secrets, rotate it if disclosed and never enter it into Live or browser code.
+5. Set `QORGAN_STORAGE_URL` to the project HTTPS URL, `QORGAN_STORAGE_BUCKET=qorgan-evidence`, and `QORGAN_STORAGE_TOKEN` to the server credential. Leave local evidence disabled. Choose a database backup plan, separate storage-object backup and retention policy before storing operational evidence.
+
+[Supabase connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres) · [Bucket access](https://supabase.com/docs/guides/storage/buckets/fundamentals)
+
+## 2. Publish and deploy after approval
+
+1. Review the working tree and select only source, configs, tests, illustrations, licensed demo media and docs in the existing GitHub repository. Exclude real databases, .env files, private images, virtual environments, secrets and weights. Publish the reviewed branch only after approval. Generate three distinct secrets with a password manager or run `openssl rand -hex 32` three times privately.
+2. In Render choose **New → Web Service**, connect that branch, choose **Docker**, leave root directory empty, set Dockerfile Path to `./deploy/api.Dockerfile`, context to the repository root and health path to `/health`. Select one paid always-on instance, initially 1 CPU / 2 GB RAM, with enough temporary disk for uploads and FFmpeg. Disable auto deploy if changes require approval. Set `QORGAN_API_KEY`, the database URI and the three storage settings above. Deploy. The build verifies the checkpoint. Copy the assigned HTTPS origin as `QORGAN_AI_URL`. Public /health should display {"status":"ok"} and /api/v1/models should require a bearer token.
+3. Create a second Render Docker web service from the same branch with `./deploy/live.Dockerfile`, repository-root context and `/health`. Start with a paid always-on 512 MB instance. Set `QORGAN_LIVE_KEY`, `QORGAN_AI_URL` and the primary `QORGAN_API_KEY`. Deploy and open its HTTPS address. Enter an operator label and the Live password. The API performs inference. No storage token or database password belongs here.
+4. On Streamlit Community Cloud choose **Create app → Deploy a public app from GitHub**, pick the same repository/branch and `app.py`. Under **Advanced settings** choose Python 3.11. Enter the database, storage, API URL and API key settings as top-level TOML strings, plus a distinct `QORGAN_ADMIN_KEY`. Deploy and open the assigned HTTPS URL. Settings → Unlock opens the shared operator workspace. A fresh unprivileged session has an independent demo workspace. Re-authenticate after closing the browser. Use a hosting identity layer for individual access and perimeter rate limits before operational use.
+5. Render terminates TLS and routes to PORT. The API returns 202 and polls background work within one long-lived instance. Keep one process/replica; a deploy or process restart interrupts pending jobs. Completed metadata persists in PostgreSQL and completed media in private storage. Test CPU latency and peak memory on the chosen instance with a two-minute representative file before announcing capacity. The memory figures above are starting allocations, not measured cloud requirements.
+
+[Render web service runtime and port](https://render.com/docs/web-services) · [Render compute sizes](https://render.com/pricing) · [Community Cloud deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+
+## 3. Verify the release
+
+1. From a second device open both HTTPS sites. Run a public photo inspection, then check a fresh anonymous session and the private workspace do not show it.
+2. Unlock Streamlit. Save a named equipment assessment, a risk and a photo. Close the browser and log back in. Check the records and their dashboard counts. Restart the app and processing service; check the same IDs again.
+3. Submit a private video. Wait for completion and download its JSON and annotated MP4. Restart the API after completion and download both again. A request without credentials should return 401. An independently scoped API credential should receive 404 for that job.
+4. Start Live replay, then **Start monitoring**. Confirm sampled boxes and counters change. Set the polygon and verify proposed event timestamps. Stop, switch to a permitted camera and repeat. A manually saved camera observation with an occupied zone should appear in Streamlit's incident register and Live's refreshed operations view. Replay proposals stay in the browser. Confirm a signed-out session cannot retrieve evidence.
+5. Check application logs for errors without logging request bodies, credentials, database URIs or operator images.
+
+## Optional operator-triggered Telegram delivery
+
+In Telegram open the verified @BotFather, send /newbot, follow its name and username prompts and store the token as QORGAN_TELEGRAM_TOKEN in Streamlit secrets. Ask each approved recipient to start the bot, or add it to an explicitly approved private group. Confirm the numeric chat ID using Telegram's getUpdates method on a trusted machine; inspect only the approved chat and avoid putting the token in a browser URL, logs or shell history. Add only reviewed IDs to QORGAN_TELEGRAM_CHAT_IDS (comma-separated). Leave QORGAN_TELEGRAM_HIGH unset unless high-severity alerts have approval. QORGAN_TELEGRAM_COOLDOWN defaults to 300 seconds. Unlock Streamlit, open Alerts & Notifications and choose Send test notification. Confirm the delivery log and recipient acknowledgement. Live events do not send alerts automatically.
+
+[Telegram bot creation and features](https://core.telegram.org/bots/features) · [Telegram Bot API](https://core.telegram.org/bots/api#getupdates)

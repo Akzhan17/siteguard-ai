@@ -78,14 +78,17 @@ def zone_incident(report: dict, polygon: Polygon, occupied: list[dict]) -> dict:
         "id": identifier, "inspection_id": report["inspection_id"], "filename": report["filename"],
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "type": "Danger zone occupancy", "method": "2D bounding-box foot point",
+        "review_status": "Pending Review",
         "image_size": report["image_size"], "polygon_percent": polygon, "workers_inside": occupied,
     }
 
 
-def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *, grid=False) -> Image.Image:
+def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *, grid=False, locale="en") -> Image.Image:
     width, height = image.size
     line = max(2, round(max(image.size) / 400))
-    font = ImageFont.load_default(size=max(13, round(max(image.size) / 65)))
+    from src.images import overlay_font
+    from src.i18n import translate
+    font = overlay_font(max(13, round(max(image.size) / 65)))
 
     def pixels(point):
         return min(width - 1, round(point[0] * width / 100)), min(height - 1, round(point[1] * height / 100))
@@ -112,6 +115,6 @@ def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *,
         draw.rectangle(tuple(worker["box"]), outline=color, width=line)
         x, y = worker["foot_xy"]
         draw.ellipse((x - 2 * line, y - 2 * line, x + 2 * line, y + 2 * line), fill=color)
-        draw.text(tuple(worker["box"][:2]), f"Worker {worker['worker_id']}", font=font,
+        draw.text(tuple(worker["box"][:2]), f"{translate('Worker', locale)} {worker['worker_id']}", font=font,
                   fill=color, stroke_width=2, stroke_fill="#171717")
     return output

@@ -16,8 +16,11 @@ class InspectionStore:
     def __init__(self, scope: str, path: Path | None = None):
         self.scope = scope
         self.path = path or Path(os.getenv("SITEGUARD_DB", str(ROOT / "data" / "inspections.sqlite3")))
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        if not getattr(self, "url", None):
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         with closing(self._connect()) as db, db:
+            if getattr(self, "url", None):
+                db.execute("SELECT pg_advisory_xact_lock(98249958)")
             db.execute("""
                 CREATE TABLE IF NOT EXISTS inspections (
                     scope TEXT NOT NULL,
@@ -62,17 +65,24 @@ class InspectionStore:
 
     def _save_report(self, db, report):
         db.execute(
-            "INSERT OR IGNORE INTO inspections (scope, id, created_at, report) VALUES (?, ?, ?, ?)",
+            "INSERT INTO inspections (scope, id, created_at, report) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING",
             (self.scope, report["inspection_id"], report["created_at"], report_json(report)),
         )
 
     def list(self) -> list[dict]:
+        tie_breaker = "id" if getattr(self, "url", None) else "rowid"
         with closing(self._connect()) as db:
             rows = db.execute(
-                "SELECT report FROM inspections WHERE scope = ? ORDER BY created_at DESC, rowid DESC",
+                f"SELECT report FROM inspections WHERE scope = ? ORDER BY created_at DESC, {tie_breaker} DESC",
                 (self.scope,),
             ).fetchall()
         return [json.loads(row[0]) for row in rows]
+
+    def get_inspection(self, inspection_id: str) -> dict | None:
+        with closing(self._connect()) as db:
+            row = db.execute("SELECT report FROM inspections WHERE scope = ? AND id = ?",
+                             (self.scope, inspection_id)).fetchone()
+        return json.loads(row[0]) if row else None
 
     def delete(self, inspection_id: str) -> None:
         with closing(self._connect()) as db, db:
@@ -103,7 +113,7 @@ class InspectionStore:
     def record_incident(self, report: dict, incident: dict) -> bool:
         with closing(self._connect()) as db, db:
             saved = db.execute("""
-                INSERT OR IGNORE INTO safety_incidents (scope, id, created_at, incident) VALUES (?, ?, ?, ?)
+                INSERT INTO safety_incidents (scope, id, created_at, incident) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING
             """, (self.scope, incident["id"], incident["created_at"], report_json(incident))).rowcount
             if saved:
                 self._save_report(db, report)
@@ -113,10 +123,30 @@ class InspectionStore:
         with closing(self._connect()) as db:
             rows = db.execute("""
                 SELECT incident, resolved_at FROM safety_incidents
-                WHERE scope = ? ORDER BY created_at DESC, rowid DESC
+                WHERE scope = ? ORDER BY created_at DESC, id DESC
             """, (self.scope,)).fetchall()
         return [dict(json.loads(data), resolved_at=resolved_at, status="Resolved" if resolved_at else "Active")
                 for data, resolved_at in rows]
+
+    def confirm_incident(self, identifier: str, reviewer: str) -> bool:
+        if not reviewer.strip():
+            raise ValueError("Enter the reviewer name.")
+        with closing(self._connect()) as db, db:
+            row = db.execute("""
+                SELECT incident FROM safety_incidents WHERE scope = ? AND id = ? AND resolved_at IS NULL
+            """, (self.scope, identifier)).fetchone()
+            if not row:
+                return False
+            incident = json.loads(row[0])
+            if incident.get("review_status") == "Confirmed":
+                return False
+            incident.update(review_status="Confirmed", reviewer=reviewer.strip(),
+                            reviewed_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+            updated = db.execute("""
+                UPDATE safety_incidents SET incident = ?
+                WHERE scope = ? AND id = ? AND incident = ? AND resolved_at IS NULL
+            """, (report_json(incident), self.scope, identifier, row[0])).rowcount
+            return bool(updated)
 
     def resolve_incident(self, identifier: str) -> None:
         timestamp = datetime.now(timezone.utc).isoformat(timespec="seconds")

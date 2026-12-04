@@ -10,3 +10,7 @@ The application ships resized JPEG copies. The dashboard image reuses the wood-f
 | `framing.jpg` | U.S. Department of Defense, public domain (U.S.). [IRT deployment wood framing](https://commons.wikimedia.org/wiki/File:IRT_deployment_140522-Z-VA676-009.jpg) |
 | `steel.jpg` | Paul Keleher, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [Construction Workers](https://commons.wikimedia.org/wiki/File:Construction_Workers.jpg) |
 | `heatwave.jpg` | Hong Kong Free Press, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Worker at a Hong Kong construction site](https://commons.wikimedia.org/wiki/File:A_worker_wears_a_helmet_and_visor_at_a_Hong_Kong_construction_site_during_a_heatwave.jpg) |
+
+`assets/demo.mp4` is a six-second slideshow derived from the bridge and earthworks samples credited above. It contains still photographs presented sequentially and is labeled as a prerecorded demonstration in Qorgan-AI Live.
+
+`assets/construction-replay.mp4` is adapted from Akum20's [Men at work in building site](https://commons.wikimedia.org/wiki/File:Men_at_work_in_building_site.webm), released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original 5.2-second live-action clip was resized, muted and transcoded to H.264 for browser playback. It is illustrative footage from outside the project catalogue.

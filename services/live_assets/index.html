@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qorgan-AI Live</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/main.js"></script>
+</head>
+<body>
+<header><div><strong>Qorgan-AI <span>Live</span></strong><p data-t="Intelligent Construction Safety & Monitoring Platform"></p></div>
+<label><span data-t="Language"></span> <select id="locale"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></label></header>
+<main>
+<section class="panel">
+<div class="controls">
+<button id="replay" data-t="Construction video"></button>
+<button id="demo" data-t="Demo slideshow"></button>
+<select id="cameras" aria-label="Camera"></select>
+<button id="start" data-t="Start camera"></button>
+<button id="stop" data-t="Stop camera"></button>
+</div>
+<p id="state" aria-live="polite"></p>
+<div class="media">
+<video id="feed" controls muted playsinline></video>
+<img id="analysis" hidden alt="" data-alt="AI annotations">
+</div>
+<div class="controls">
+<button id="monitor" data-t="Start monitoring"></button><button id="halt" data-t="Stop monitoring"></button>
+<label><span data-t="Sampling interval (seconds)"></span> <input type="number" id="interval" value="2" min="2" max="60"></label>
+<label><span data-t="Event cooldown (seconds)"></span> <input type="number" id="cooldown" value="30" min="2" max="3600"></label>
+<label><input type="checkbox" id="keep"><span data-t="Save proposed camera events"></span></label>
+<label><span data-t="Project"></span> <select id="project" disabled></select></label>
+<button id="inspect" data-t="Analyze frame"></button>
+<button id="save" data-t="Save observation"></button>
+</div>
+<label><span data-t="Polygon vertices"></span><textarea id="zone" maxlength="300" placeholder="20,40&#10;80,40&#10;80,90&#10;20,90"></textarea></label>
+<h2 data-t="Proposed events in this session"></h2><ul id="proposals"></ul>
+<canvas id="capture" hidden></canvas>
+<div class="stats"><div><span data-t="Workers detected"></span><strong id="workers">—</strong></div>
+<div><span data-t="Potential PPE violations"></span><strong id="violations">—</strong></div><div><span data-t="Workers inside zone"></span><strong id="occupancy">—</strong></div></div>
+</section>
+<aside class="panel">
+<h2 data-t="Recent safety events"></h2>
+<button id="refresh" data-t="Refresh status"></button>
+<ul id="events" aria-live="polite"></ul>
+<h2 data-t="Equipment health"></h2><ul id="equipment"></ul>
+<h2 data-t="Alerts & Notifications"></h2><ul id="alerts"></ul>
+</aside>
+</main>
+</body>
+</html>

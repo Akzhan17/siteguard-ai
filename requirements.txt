@@ -1,12 +1,15 @@
-streamlit==1.51.0
+streamlit==1.68.0
 ultralytics==8.3.230
 # Community Cloud uses Python 3.11 on Linux x86_64. Use CPU-only wheels there.
-torch @ https://download.pytorch.org/whl/cpu/torch-2.8.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
-torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.23.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
-torch==2.8.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
-torchvision==0.23.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
+torch @ https://download.pytorch.org/whl/cpu/torch-2.13.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torchvision @ https://download.pytorch.org/whl/cpu/torchvision-0.28.0%2Bcpu-cp311-cp311-manylinux_2_28_x86_64.whl ; sys_platform == "linux" and platform_machine == "x86_64" and python_version == "3.11"
+torch==2.13.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
+torchvision==0.28.0 ; sys_platform != "linux" or platform_machine != "x86_64" or python_version != "3.11"
 opencv-python==4.12.0.88
 numpy==2.2.6
-Pillow==12.1.1
+Pillow==13.0.0
 plotly==6.5.2
+pyarrow==26.0.1
 tzdata==2026.6
+
+psycopg[binary]==3.2.9
