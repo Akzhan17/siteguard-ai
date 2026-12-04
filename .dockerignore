@@ -1,0 +1,11 @@
+.git
+.venv
+.runtime
+.pytest_cache
+**/__pycache__
+.DS_Store
+.env*
+.streamlit/secrets.toml
+data
+models/*.pt
+models/*.onnx
