@@ -589,3 +589,73 @@ Confirmed|Расталды|Подтверждено
 Enter the reviewer name.|Тексерушінің атын енгізіңіз.|Введите имя проверяющего.
 Confirm after review|Тексергеннен кейін растау|Подтвердить после проверки
 Zone observations awaiting review|Тексеруді күтіп тұрған аймақ бақылаулары|Наблюдения в зоне на проверке
+Live Demo|Бейне көрсетілім|Видеодемонстрация
+Analyze uploaded footage for PPE and restricted-zone occupancy.|Жүктелген бейнеден жеке қорғаныс құралдарын және тыйым салынған аймақтағы адамдарды анықтаңыз.|Анализируйте загруженные записи на наличие СИЗ и людей в запретной зоне.
+Prerecorded footage · MP4 up to 30 seconds, 20 MB, and 1920 pixels per side.|Алдын ала жазылған бейне · MP4, 30 секундқа, 20 МБ-қа және әр жағы 1920 пиксельге дейін.|Записанное видео · MP4 до 30 секунд, 20 МБ и 1920 пикселей по каждой стороне.
+Use the licensed sample video|Лицензияланған үлгі бейнені пайдалану|Использовать лицензированное видео
+Editable demo polygon preset|Өзгертілетін үлгі аймақ|Редактируемый шаблон зоны
+Choose an MP4 video smaller than 20 MB.|Көлемі 20 МБ-тан аз MP4 бейнені таңдаңыз.|Выберите видео MP4 размером до 20 МБ.
+First frame · restricted zone preview|Бірінші кадр · тыйым салынған аймақ көрінісі|Первый кадр · предварительный просмотр запретной зоны
+Start Demo|Көрсетілімді бастау|Начать демонстрацию
+Video analysis is busy. Try again shortly.|Бейне талдау бос емес. Сәлден соң қайталап көріңіз.|Анализ видео занят. Повторите позже.
+Analyzing video…|Бейне талданып жатыр…|Анализ видео…
+Analysis complete|Талдау аяқталды|Анализ завершён
+Video processing failed.|Бейнені өңдеу сәтсіз аяқталды.|Не удалось обработать видео.
+Annotated video|Белгіленген бейне|Видео с разметкой
+Jump to event|Оқиғаға өту|Перейти к событию
+Start of video|Бейненің басы|Начало видео
+The overlay shows counts and risk levels at the current playback position.|Бейне үстінде ағымдағы кадрдағы сандар мен тәуекел деңгейлері көрсетіледі.|Поверх видео показаны счётчики и уровни риска для текущей позиции.
+No safety events were flagged in the sampled frames.|Талданған кадрларда қауіпсіздік оқиғалары белгіленген жоқ.|В проанализированных кадрах события безопасности не отмечены.
+Choose a readable MP4 video up to 30 seconds long.|Ұзақтығы 30 секундқа дейінгі жарамды MP4 бейнені таңдаңыз.|Выберите читаемое видео MP4 длительностью до 30 секунд.
+The uploaded video ended before all frames could be read.|Жүктелген бейне барлық кадр оқылғанға дейін аяқталды.|Загруженное видео закончилось до чтения всех кадров.
+Video inspection history|Бейне тексерулер тарихы|История видеоинспекций
+Dashboard|Басқару тақтасы|Панель управления
+Danger Zone|Қауіпті аймақ|Опасная зона
+Construction Map|Құрылыс картасы|Карта строительства
+Workspace settings|Жұмыс кеңістігінің баптаулары|Настройки рабочего пространства
+Add Risk|Тәуекелді қосу|Добавить риск
+Risk level|Тәуекел деңгейі|Уровень риска
+Automatic risk classification|Тәуекелдерді автоматты жіктеу|Автоматическая классификация рисков
+Save risk rules|Тәуекел ережелерін сақтау|Сохранить правила риска
+Date range|Күн аралығы|Период
+AI-generated|ЖИ анықтаған|Выявлено ИИ
+All sources|Барлық дереккөздер|Все источники
+Review status|Тексеру күйі|Статус проверки
+Resolution status|Шешілу күйі|Статус устранения
+Historical|Тарихи|Архивная запись
+Historical score|Тарихи балл|Исторический балл
+High risk|Жоғары тәуекел|Высокий риск
+Map layer|Карта қабаты|Слой карты
+Street|Көшелер|Улицы
+Satellite|Спутник|Спутник
+Show fictional Demo sites|Ойдан шығарылған Demo нысандарын көрсету|Показать вымышленные объекты Demo
+Fictional demo location|Ойдан шығарылған Demo орны|Вымышленное местоположение Demo
+Construction sites|Құрылыс нысандары|Строительные объекты
+Risk not assessed|Тәуекел бағаланбаған|Риск не оценён
+Demo sites, their statuses and their risk levels are fictional.|Demo нысандары, олардың күйлері және тәуекел деңгейлері ойдан шығарылған.|Объекты Demo, их статусы и уровни риска вымышлены.
+Demo · Residential frame|Demo · Тұрғын үй қаңқасы|Demo · Каркас жилого дома
+Demo · Clinic extension|Demo · Емхана кеңейтімі|Demo · Пристройка к поликлинике
+Demo · Equipment yard|Demo · Техника алаңы|Demo · Площадка техники
+Fictional construction scenario.|Ойдан шығарылған құрылыс сценарийі.|Вымышленный сценарий строительства.
+A computer vision platform for construction safety and risk management.|Құрылыс қауіпсіздігі мен тәуекелдерді басқаруға арналған компьютерлік көру платформасы.|Платформа компьютерного зрения для безопасности строительства и управления рисками.
+Photo and video analysis|Фото және бейне талдауы|Анализ фото и видео
+Live Demo combines PPE and restricted-zone detection in uploaded recordings. Photo inspection and zone checks are also available separately.|Бейне көрсетілім жүктелген жазбадан жеке қорғаныс құралдарын және тыйым салынған аймақты бірге тексереді. Фото тексеру мен аймақты тексеру бөлек те қолжетімді.|Видеодемонстрация объединяет проверку СИЗ и запретных зон на загруженных записях. Фотоинспекция и проверка зон также доступны отдельно.
+Safety operations|Қауіпсіздік жұмыстары|Работа по безопасности
+Safety observations go to Risk Management for classification and human review. The workspace includes construction site mapping, equipment assessment, safety reports and optional Telegram alerts.|Қауіпсіздік бақылаулары жіктеу және маман тексеруі үшін тәуекелдерді басқару бөліміне түседі. Жұмыс кеңістігінде құрылыс картасы, техника бағалауы, қауіпсіздік есептері және Telegram хабарламалары бар.|Наблюдения поступают в управление рисками для классификации и проверки специалистом. Доступны карта объектов, оценка техники, отчёты и опциональные уведомления Telegram.
+Telegram|Telegram|Telegram
+Bot token configured|Бот токені бапталған|Токен бота настроен
+Bot token missing|Бот токені енгізілмеген|Токен бота отсутствует
+Approved recipients|Бекітілген алушылар|Одобренные получатели
+Medium-risk alerts enabled|Орташа тәуекел хабарламалары қосулы|Уведомления о среднем риске включены
+High-risk alerts only|Тек жоғары тәуекел хабарламалары|Только уведомления о высоком риске
+Telegram setup|Telegram баптауы|Настройка Telegram
+In BotFather, run /newbot. Ask approved recipients to start the bot. Store the bot token and approved chat IDs in the host secret settings.|BotFather ішінде /newbot пәрменін орындаңыз. Бекітілген алушылар ботты іске қоссын. Токен мен чат ID мәндерін хостингтің құпия баптауларына сақтаңыз.|В BotFather выполните /newbot. Попросите одобренных получателей запустить бота. Сохраните токен и ID чатов в секретах хостинга.
+Set the public HTTPS website URL. Set the optional Medium-risk setting to 1 to enable it.|Сайттың ашық HTTPS мекенжайын көрсетіңіз. Орташа тәуекелді қосу үшін қосымша баптауды 1 етіп қойыңыз.|Укажите публичный HTTPS-адрес сайта. Для уведомлений о среднем риске задайте опциональную настройку равной 1.
+Test bot connection|Бот байланысын тексеру|Проверить подключение бота
+Bot connection verified.|Бот байланысы расталды.|Подключение бота подтверждено.
+Bot connection failed.|Ботпен байланысу мүмкін болмады.|Не удалось подключиться к боту.
+I authorize a message to the configured recipients|Бапталған алушыларға хабарлама жіберуге рұқсат беремін|Разрешаю отправить сообщение настроенным получателям
+Configure the public Qorgan-AI HTTPS URL before sending alerts.|Хабарлама жібермес бұрын Qorgan-AI ашық HTTPS мекенжайын баптаңыз.|Перед отправкой настройте публичный HTTPS-адрес Qorgan-AI.
+Assign corrective actions for outstanding high risks.|Ашық жоғары тәуекелдерге түзету шараларын тағайындаңыз.|Назначьте корректирующие действия по открытым высоким рискам.
+Unresolved|Шешілмеген|Не устранено
+The annotated clip exceeds the 20 MB playback limit.|Белгіленген бейне ойнату шегінен (20 МБ) асады.|Размеченное видео превышает лимит воспроизведения в 20 МБ.

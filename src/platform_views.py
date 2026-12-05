@@ -1,20 +1,23 @@
-"""Management views for project, review, equipment and evaluation records."""
+"""Management views for projects, risk review and equipment records."""
 import json
 import os
-from datetime import date
+from datetime import date, datetime
+from html import escape
 from hmac import compare_digest
 
 import plotly.graph_objects as go
 import streamlit as st
 
-from src.catalogue import CITY_CENTER, public_projects, validate_geometry
+from src.catalogue import CITY_CENTER, demo_projects, public_projects, validate_geometry
 from src.images import decode_image
 from src.evidence import read_evidence, save_evidence
 from src.i18n import t
-from src.views import EVALUATION_ASSETS, METRIC_LABELS, _header, _metrics, _plot
+from src.views import _header, _metrics, _plot
+from src.observations import RISK_COLORS, RISK_LEVELS, display_level, risk_rules
+from src.reports import LOCAL_ZONE, local_date
 from src.workflows import (
-    CATEGORIES, DEFAULT_MATRIX, DEFECTS, PROJECT_STATUSES, READINGS, RISK_SOURCES, RISK_STATES,
-    equipment_assessment, https_url, priority, project_data, propose_risk, review_risk, validate_equipment_thresholds,
+    CATEGORIES, DEFECTS, PROJECT_STATUSES, READINGS,
+    equipment_assessment, https_url, project_data, propose_risk, review_risk, validate_equipment_thresholds,
 )
 
 
@@ -34,53 +37,88 @@ def construction_map(store, admin):
     _header(t("Project"), t("Kyzylorda Construction Map"),
             t("Public sources and separately managed workspace sites."))
     records = project_choices(store)
-    search = st.text_input(t("Search by project name")).casefold().strip()
-    left, right = st.columns(2)
+    records.update({row["id"]: row for row in demo_projects()})
+    active_levels = {}
+    if hasattr(store, "records"):
+        for risk in store.records("risk"):
+            if risk["status"] not in ("Resolved", "Rejected") and risk.get("project_id"):
+                active_levels.setdefault(risk["project_id"], set()).add(display_level(risk["level"]))
+
+    def risk_level(row):
+        return row.get("demo_risk") or next(
+            (level for level in RISK_LEVELS if level in active_levels.get(row["id"], ())), None
+        )
+
+    left, middle, right = st.columns(3)
     categories = left.multiselect(t("Category"), CATEGORIES, format_func=t)
-    statuses = right.multiselect(t("Status"), PROJECT_STATUSES, format_func=t)
-    locations = st.multiselect(t("Location evidence"), ("Verified exact location", "Approximate location", "Unverified location"),
-                               format_func=t)
+    statuses = middle.multiselect(t("Status"), PROJECT_STATUSES, format_func=t)
+    layer = right.selectbox(t("Map layer"), ("Street", "Satellite"), format_func=t)
+    search = st.text_input(t("Search by project name")).casefold().strip()
+    show_demo = st.checkbox(t("Show fictional Demo sites"), value=True)
+
     def location_evidence(row):
+        if row.get("demo_risk"):
+            return "Fictional demo location"
         if row.get("coordinate_source") and row["verification_status"] == "Verified" and (
             row["coordinates"] or row.get("geometry")
         ):
             return "Verified exact location"
         return "Approximate location" if row.get("reference_point") else "Unverified location"
 
-    visible = [row for row in records.values() if search in row["name"].casefold()
+    visible = [row for row in records.values() if search in t(row["name"]).casefold()
                and (not categories or row["category"] in categories)
                and (not statuses or row.get("reported_status", row["status"]) in statuses)
-               and (not locations or location_evidence(row) in locations)]
-    pins = [row for row in visible if row["coordinates"] and row.get("coordinate_source")
-            and row["verification_status"] == "Verified"]
-    chart = go.Figure(go.Scattermap(
-        lat=[row["coordinates"][0] for row in pins], lon=[row["coordinates"][1] for row in pins],
-        text=[row["name"] for row in pins], mode="markers", marker={"size": 14, "color": "#5cdfbc"},
-        hovertemplate="%{text}<extra></extra>",
-    ))
+               and (show_demo or not row.get("demo_risk"))]
+    _metrics([(t("Construction sites"), len(visible), "", "navy"), *[
+        (t(level), sum(risk_level(row) == level for row in visible), "", tone)
+        for level, tone in zip(RISK_LEVELS, ("red", "orange", "green"))
+    ]])
+    chart = go.Figure()
     for row in visible:
-        if row.get("reference_point"):
-            lat, lon = row["reference_point"]
-            chart.add_trace(go.Scattermap(lat=[lat], lon=[lon], mode="markers",
-                name=t(row["reference_label"]), text=[row["name"] + " · " + t(row["reference_label"])],
-                hovertemplate="%{text}<extra></extra>", marker={"size": 11, "color": "#f1af55"}))
+        level = risk_level(row)
+        color = RISK_COLORS.get(level, "#73bde8")
+        point = row.get("reference_point")
+        if row.get("demo_risk") or location_evidence(row) == "Verified exact location":
+            point = row.get("coordinates")
+        if point:
+            status = t(row.get("reported_status", row["status"]))
+            spot = t(location_evidence(row))
+            risk = t(level) if level else t("Risk not assessed")
+            chart.add_trace(go.Scattermap(
+                lat=[point[0]], lon=[point[1]], mode="markers", showlegend=False,
+                text=[f"<b>{escape(t(row['name']))}</b><br>{escape(t(row['category']))} · {escape(status)}<br>"
+                      f"{escape(spot)} · {escape(risk)}"],
+                hovertemplate="%{text}<extra></extra>",
+                marker={"size": 17, "color": color},
+            ))
         geometry = row.get("geometry")
-        if not geometry or not row.get("coordinate_source") or row["verification_status"] != "Verified":
+        if not geometry or location_evidence(row) != "Verified exact location":
             continue
         lines = geometry["coordinates"] if geometry["type"] == "Polygon" else [geometry["coordinates"]]
         for line in lines:
             longitude, latitude = zip(*line)
-            chart.add_trace(go.Scattermap(lat=latitude, lon=longitude, mode="lines", name=row["name"],
-                                          line={"width": 3, "color": "#5cdfbc"}, showlegend=False))
-    chart.update_layout(map={"style": "open-street-map", "center": CITY_CENTER, "zoom": 11})
-    _plot(chart, height=460)
-    if not pins:
+            chart.add_trace(go.Scattermap(lat=latitude, lon=longitude, mode="lines",
+                                          name=t(row["name"]), line={"width": 3, "color": color}, showlegend=False))
+    chart.update_layout(map={"style": "satellite-streets" if layer == "Satellite" else "carto-voyager",
+                             "center": CITY_CENTER, "zoom": 11},
+                        height=490, margin={"l": 0, "r": 0, "t": 0, "b": 0},
+                        paper_bgcolor="#202327", hoverlabel={"bgcolor": "#202327", "font_color": "#fff"})
+    st.plotly_chart(chart, theme=None, config={"scrollZoom": True, "displaylogo": False}, key="construction-city-map")
+    if show_demo:
+        st.caption(t("Demo sites, their statuses and their risk levels are fictional."))
+    if not any(location_evidence(row) == "Verified exact location" for row in visible):
         st.caption(t("No verified project coordinates match the filters."))
+    for offset in range(0, len(visible), 3):
+        for column, site in zip(st.columns(3), visible[offset:offset + 3]):
+            with column.container(border=True):
+                st.markdown("**" + t(site["name"]) + "**")
+                st.caption(f"{t(site['category'])} · {t(site.get('reported_status', site['status']))}")
+                st.caption(f"{t(location_evidence(site))} · {t(risk_level(site) or 'Risk not assessed')}")
     if visible:
         by_id = {row["id"]: row for row in visible}
-        selected = st.selectbox(t("Project profile"), tuple(by_id), format_func=lambda value: by_id[value]["name"])
+        selected = st.selectbox(t("Project profile"), tuple(by_id), format_func=lambda value: t(by_id[value]["name"]))
         row = by_id[selected]
-        st.subheader(row["name"])
+        st.subheader(t(row["name"]))
         st.write(t(row["description"]))
         if row.get("reference_source"):
             st.link_button(t(row["reference_label"]), row["reference_source"])
@@ -179,58 +217,99 @@ def _edit_project(store):
                     st.error(t("Check the input and configured storage, then retry."))
 
 
-def review_register(store):
+def review_register(store, *, admin=False):
     st.subheader(t("Central risk register"))
     if not hasattr(store, "records"):
-        return
-    settings = store.get("settings", "risk-matrix") or {}
-    matrix = settings.get("thresholds", DEFAULT_MATRIX)
-    inspections = {row["inspection_id"]: row for row in store.list()}
-    evidence_entries = (
-        ("AI Inspection", {report["inspection_id"]: (report["filename"], report.get("project_id"))
-                           for report in [*inspections.values(), *store.records("video-inspection")]}),
-        ("Danger Zones", {row["id"]: (row["filename"], row.get("project_id") or
-                          inspections.get(row["inspection_id"], {}).get("project_id")) for row in store.incidents()}),
-        ("Equipment Health", {row["id"]: (row["assessment_date"], row.get("project_id"))
-                              for row in store.records("equipment-assessment")}),
-        ("Qorgan-AI Live", {row["id"]: (f"{t(row['category'])} · {row['observed_at']}", row.get("project_id"))
-                            for row in store.records("live-event")}),
-    )
-    with st.expander(t("Propose risk"), expanded=True):
-        source = st.selectbox(t("Source"), RISK_SOURCES, format_func=t, key="central-source")
-        options = dict(evidence_entries).get(source, {})
-        evidence_id = st.selectbox(t("Evidence"), [None, *options],
-                                   format_func=lambda key: options[key][0] if key else "—") if source != "Manual" else None
+        return []
+    with st.expander(t("Add Risk")):
         with st.form("central-risk", clear_on_submit=True):
             project_id = choose_project(store, "central-project")
             hazard = st.text_input(t("Hazard"), max_chars=160)
             description = st.text_area(t("Description"), max_chars=1500)
-            location = st.text_input(t("Location"), max_chars=160)
-            probability = st.number_input(t("Probability"), 1, 5, 3)
-            severity = st.number_input(t("Severity"), 1, 5, 3, key="central-severity")
-            if st.form_submit_button(t("Propose risk")):
+            level = st.selectbox(t("Risk level"), tuple(reversed(RISK_LEVELS)), format_func=t)
+            if st.form_submit_button(t("Add Risk")):
                 try:
-                    evidence_project = options[evidence_id][1] if evidence_id else None
-                    if evidence_project and store.get("project", evidence_project):
-                        if project_id and project_id != evidence_project:
-                            raise ValueError("The selected project differs from the evidence project.")
-                        project_id = evidence_project
-                    payload = propose_risk(source, hazard, description, probability, severity, project_id=project_id,
-                                           evidence=evidence_id, matrix=matrix, location=location)
-                    store.add("risk", payload)
+                    record = propose_risk("Manual", hazard, description, 1, 1, project_id=project_id)
+                    store.add("risk", {**record, "level": level, "score": None})
                     st.success(t("Risk submitted for review."))
                 except ValueError as error:
                     st.error(t(str(error)))
-    risks = {item["id"]: item for item in store.records("risk")}
-    if not risks:
+    with st.expander(t("Automatic risk classification")):
+        rules = risk_rules(store)
+        with st.form("observation-rules"):
+            updated = {kind: st.selectbox(t(kind), RISK_LEVELS, index=RISK_LEVELS.index(level), format_func=t)
+                       for kind, level in rules.items()}
+            if st.form_submit_button(t("Save risk rules")):
+                existing = store.get("settings", "observation-rules")
+                if existing:
+                    store.revise("settings", existing, {"rules": updated})
+                else:
+                    store.add("settings", {"rules": updated}, identifier="observation-rules")
+                st.rerun()
+
+    records = store.records("risk")
+    risks = [{**record, "level": display_level(record["level"])} for record in records]
+    risks.extend({
+        "id": f"legacy:{issue.id}", "legacy_id": issue.id, "source": "Manual",
+        "hazard": issue.category, "description": issue.description, "level": display_level(issue.priority),
+        "score": issue.score, "legacy_status": issue.status,
+        "status": "Resolved" if issue.status == "Closed" else "Open", "deadline": issue.due_date.isoformat(),
+        "project_id": None, "created_at": None, "evidence": None,
+    } for issue in store.risks())
+    projects = project_choices(store)
+    cols = st.columns(2)
+    filter_levels = cols[0].multiselect(t("Risk level"), RISK_LEVELS, format_func=t)
+    filter_source = cols[1].selectbox(t("Source"), (None, "AI-generated", "Manual"),
+                                     format_func=lambda entry: t(entry or "All sources"))
+    interval = cols[0].date_input(t("Date range"), value=(), key="risk-window")
+    filter_project = cols[1].selectbox(t("Project"), [None, *projects], key="risk-project-filter",
+                                      format_func=lambda key: projects[key]["name"] if key else t("All projects"))
+
+    def included(row):
+        timestamp = row.get("observed_at") or row.get("created_at")
+        day = datetime.fromisoformat(timestamp).astimezone(LOCAL_ZONE).date() if timestamp else None
+        automated = row["source"] in ("AI Inspection", "Danger Zones", "Live Demo", "Qorgan-AI Live")
+        return ((not filter_levels or row["level"] in filter_levels)
+                and (not filter_source or automated == (filter_source == "AI-generated"))
+                and (not filter_project or row.get("project_id") == filter_project)
+                and (not interval or day and interval[0] <= day <= interval[-1]))
+
+    filtered = [row for row in risks if included(row)]
+    _metrics([(t(level), sum(row["level"] == level for row in filtered), "", tone)
+              for level, tone in zip(RISK_LEVELS, ("red", "orange", "green"))])
+    if not filtered:
         st.caption(t("No risk proposals yet."))
-        return
-    selected = st.selectbox(t("Risk issue"), tuple(risks),
-                            format_func=lambda key: f"{risks[key]['hazard']} · {t(risks[key]['status'])} · {key[:8]}")
-    record = risks[selected]
-    st.write(record["description"], f"{t(record['level'])} · {record['score']}/25")
-    st.dataframe([{t("Status"): t(entry["status"]), t("Reviewer"): entry.get("reviewer") or "—",
-                   t("Timestamp"): entry["at"]} for entry in record["history"]], hide_index=True)
+        return filtered
+    st.dataframe([{
+        t("Risk level"): t(row["level"]), t("Source"): t(row["source"]),
+        t("Timestamp"): local_date(stamp) if (stamp := row.get("observed_at") or row.get("created_at")) else "—",
+        t("Project"): projects.get(row["project_id"], {}).get("name") or t("Unassigned"),
+        t("Evidence"): row.get("filename") or row["evidence"] or "—",
+        t("Description"): t(row["description"]),
+        t("Review status"): t("Confirmed" if row.get("human_verified") else "Rejected"
+                              if row["status"] == "Rejected" else "Historical" if row.get("legacy_id") else "Pending Review"),
+        t("Resolution status"): t(row["status"] if row["status"] != "Pending Review" else "Unresolved"),
+    } for row in filtered], hide_index=True)
+    choices = {row["id"]: row for row in filtered}
+    selected = st.selectbox(t("Risk issue"), tuple(choices),
+                            format_func=lambda key: f"{t(choices[key]['hazard'])} · {t(choices[key]['level'])} · {key[:8]}")
+    record = choices[selected]
+    st.write(t(record["description"]))
+    if record.get("filename"):
+        st.caption(f"{t('Evidence')} · {record['filename']}" + (
+            f" · {record['timestamp_seconds']:.1f} s" if record.get("timestamp_seconds") is not None else ""
+        ))
+    if admin and record.get("evidence_key") and record["evidence_key"].endswith((".png", ".jpg")):
+        _show_private_photo(record["evidence_key"])
+    if record.get("legacy_id"):
+        st.caption(t("Historical score") + f" · {record['score']}/125")
+        with st.form(f"legacy-review-{selected}"):
+            from src.risks import STATUSES
+            status = st.selectbox(t("New status"), STATUSES, index=STATUSES.index(record["legacy_status"]), format_func=t)
+            if st.form_submit_button(t("Save review")):
+                store.set_risk_status(record["legacy_id"], status)
+                st.rerun()
+        return filtered
     allowed = {
         "Pending Review": ("Open", "Rejected"), "Open": ("In Progress", "Resolved"),
         "In Progress": ("Resolved",), "Resolved": (), "Rejected": (),
@@ -245,10 +324,12 @@ def review_register(store):
             if st.form_submit_button(t("Save review")):
                 try:
                     result = review_risk(record, status, reviewer, responsible=person, action=action, deadline=deadline)
-                    store.revise("risk", record, result)
+                    original = store.get("risk", selected)
+                    store.revise("risk", original, result)
                     st.rerun()
                 except ValueError as error:
                     st.error(t(str(error)))
+    return filtered
 
 
 def equipment_register(store, admin=False):
@@ -370,109 +451,7 @@ def equipment_register(store, admin=False):
                           for row in maintenance], hide_index=True)
 
 
-def dataset_page(store, admin):
-    _header(t("Records"), t("Dataset & Model Evaluation"), t("Registered statistics and measured evaluation results."))
-    from scripts.fetch_model import ROOT
-    st.caption("BuildVision Hazards v0.3 · YOLOv8s")
-    benchmark = EVALUATION_ASSETS / "metrics.json"
-    if not benchmark.is_file():
-        benchmark = ROOT / "docs/evaluation-2026-12-05.json"
-    if benchmark.is_file():
-        with st.expander(t("200-image validation subset"), expanded=True):
-            measured = json.loads(benchmark.read_text(encoding="utf-8"))
-            st.caption("Ultralytics Construction-PPE · CC BY 4.0")
-            st.caption(t("Training-data independence could not be established."))
-            rows = [(t("All evaluated classes"), measured["metrics"], sum(measured["classes"].values()))]
-            rows.extend((t(name), metrics, measured["classes"][name])
-                        for name, metrics in measured.get("per_class", {}).items())
-            st.table([{t("Category"): name, t("Annotations"): count,
-                       **{t(label): f"{metrics[key]:.1%}" for key, label in METRIC_LABELS.items()}}
-                      for name, metrics, count in rows])
-            if measured.get("cpu_ms_per_image"):
-                st.caption(f"{t('CPU inference per image')}: {measured['cpu_ms_per_image']['inference']:.1f} ms")
-                metadata = json.loads((EVALUATION_ASSETS / "evaluation_metadata.json").read_text(encoding="utf-8"))
-                matrix = metadata["confusion_matrix"]
-                labels = [t(label) for label in matrix["labels"]]
-                plot = go.Figure(go.Heatmap(x=labels, y=labels, z=matrix["counts"],
-                                            texttemplate="%{z}", colorscale="Blues"))
-                plot.update_layout(title=t("Detection confusion matrix"), xaxis_title=t("True label"),
-                                   yaxis_title=t("Predicted label"), yaxis_autorange="reversed")
-                _plot(plot, height=390)
-                chart = go.Figure()
-                for key, label in METRIC_LABELS.items():
-                    chart.add_bar(name=t(label), x=[t(name) for name in measured["per_class"]],
-                                  y=[metrics[key] for metrics in measured["per_class"].values()])
-                chart.update_layout(title=t("Performance by class"), barmode="group",
-                                    yaxis={"range": [0, 1], "tickformat": ".0%"})
-                _plot(chart, height=350)
-            st.link_button(t("Source"), measured["source"])
-    st.link_button(t("Documentation"), "https://huggingface.co/constructelligence/construction-site-safety-hazards")
-    if not admin or not store:
-        return
-    with st.expander(t("Register dataset")):
-        with st.form("register-dataset"):
-            name = st.text_input(t("Name"))
-            version = st.text_input(t("Dataset version"))
-            source = st.text_input(t("Source"))
-            details = st.file_uploader(t("Dataset statistics (JSON)"), type=["json"])
-            if st.form_submit_button(t("Register dataset")):
-                try:
-                    stats = json.loads(details.getvalue()) if details and details.size < 250_000 else {}
-                    splits = stats["splits"]
-                    classes = stats["classes"]
-                    counts = [stats["images"], stats["annotations"], *splits.values(), *classes.values()]
-                    if (not name.strip() or not version.strip() or not https_url(source)
-                            or set(splits) != {"train", "validation", "test"}
-                            or any(type(n) is not int or n < 0 for n in counts)
-                            or sum(splits.values()) != stats["images"] or sum(classes.values()) != stats["annotations"]):
-                        raise ValueError
-                    store.add("dataset", dict(name=name.strip(), version=version.strip(), source=source, stats=stats))
-                    st.success(t("Dataset registered."))
-                except (ValueError, TypeError, KeyError, AttributeError):
-                    st.error(t("Enter a valid dataset metadata file."))
-    datasets = {row["id"]: row for row in store.records("dataset")}
-    if not datasets:
-        st.caption(t("No datasets or evaluation results registered."))
-        return
-    dataset_id = st.selectbox(t("Dataset version"), tuple(datasets),
-                              format_func=lambda key: f"{datasets[key]['name']} · {datasets[key]['version']}")
-    stats = datasets[dataset_id]["stats"]
-    st.json(stats)
-    if stats["classes"]:
-        _plot(go.Figure(go.Bar(x=list(stats["classes"]), y=list(stats["classes"].values()),
-                              marker_color="#59ba9e")))
-    with st.expander(t("Register evaluation")):
-        with st.form("register-eval"):
-            model = st.text_input(t("Model version"))
-            split = st.selectbox(t("Dataset split"), ("test", "validation", "train"), format_func=t)
-            provenance = st.text_input(t("Source"))
-            metrics = st.file_uploader(t("Evaluation results (JSON)"), type=["json"])
-            if st.form_submit_button(t("Register evaluation")):
-                try:
-                    result = json.loads(metrics.getvalue()) if metrics and metrics.size < 250_000 else {}
-                    keys = ("precision", "recall", "f1", "map50", "map50_95")
-                    if (not model.strip() or not https_url(provenance) or not isinstance(result, dict)
-                            or not any(key in result for key in keys)
-                            or any(type(result[key]) not in (int, float) or not 0 <= result[key] <= 1
-                                   for key in keys if key in result)):
-                        raise ValueError
-                    store.add("evaluation", dict(dataset_id=dataset_id, model=model.strip(), split=split,
-                                                 source=provenance, metrics=result))
-                    st.success(t("Evaluation registered."))
-                except (ValueError, TypeError):
-                    st.error(t("Enter measured metric values and their source."))
-    matches = [row for row in store.records("evaluation") if row["dataset_id"] == dataset_id]
-    if matches:
-        st.dataframe([{t("Model version"): row["model"], t("Dataset split"): t(row["split"]), t("Source"): row["source"],
-                       **{key: value for key, value in row["metrics"].items() if isinstance(value, (int, float))}}
-                      for row in matches], hide_index=True)
-        for row in matches:
-            if "confusion_matrix" in row["metrics"]:
-                st.json(row["metrics"]["confusion_matrix"], expanded=False)
-
-
 def settings_page(store, admin):
-    _header(t("Workspace"), t("Settings"), t("Language, access and risk classification."))
     expected = os.getenv("QORGAN_ADMIN_KEY", "")
     if not admin:
         if expected:
@@ -491,20 +470,3 @@ def settings_page(store, admin):
     if st.button(t("Lock workspace")):
         st.session_state.clear()
         st.rerun()
-    if not store:
-        return
-    config = store.get("settings", "risk-matrix")
-    with st.form("risk-matrix"):
-        thresholds = [st.number_input(t(label), min_value=2, max_value=25, value=value)
-                      for label, value in zip(("Medium", "High", "Critical"),
-                                              (config or {}).get("thresholds", DEFAULT_MATRIX))]
-        if st.form_submit_button(t("Save risk thresholds")):
-            try:
-                priority(1, 1, thresholds)
-                if config:
-                    store.revise("settings", config, {"thresholds": thresholds})
-                else:
-                    store.add("settings", {"thresholds": thresholds}, identifier="risk-matrix")
-                st.success(t("Thresholds saved for new proposals."))
-            except ValueError as error:
-                st.error(t(str(error)))

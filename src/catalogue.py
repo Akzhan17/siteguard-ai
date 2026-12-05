@@ -49,6 +49,19 @@ def public_projects(language="en"):
     return result
 
 
+def demo_projects():
+    entries = (
+        ("frame", "Demo · Residential frame", "Residential", "Under construction", "High", (44.8447, 65.4784)),
+        ("clinic", "Demo · Clinic extension", "Healthcare", "Planned", "Medium", (44.8586, 65.5267)),
+        ("yard", "Demo · Equipment yard", "Commercial", "Completed", "Low", (44.8253, 65.4989)),
+    )
+    return [
+        dict(id=f"demo-{key}", name=name, category=category, status=status, demo_risk=level,
+             coordinates=point, verification_status="Unverified", description="Fictional construction scenario.")
+        for key, name, category, status, level, point in entries
+    ]
+
+
 def validate_geometry(geometry):
     """Accept a small WGS84 LineString or Polygon from an administrator."""
     from math import isfinite

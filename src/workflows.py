@@ -8,7 +8,7 @@ from src.platform_store import timestamp
 CATEGORIES = ("Residential", "Healthcare", "Roads", "Bridges", "Public buildings", "Commercial", "Other infrastructure")
 PROJECT_STATUSES = ("Unknown", "Planned", "Under construction", "Completed")
 RISK_STATES = ("Pending Review", "Open", "In Progress", "Resolved", "Rejected")
-RISK_SOURCES = ("Manual", "AI Inspection", "Danger Zones", "Equipment Health", "Qorgan-AI Live")
+RISK_SOURCES = ("Manual", "AI Inspection", "Danger Zones", "Equipment Health", "Qorgan-AI Live", "Live Demo")
 DEFAULT_MATRIX = (5, 10, 17)
 DEFECTS = ("Hydraulic leakage", "Oil leakage", "Cracks", "Corrosion", "Damaged tires or tracks",
            "Damaged safety guards", "Visible smoke", "Other visible defects")

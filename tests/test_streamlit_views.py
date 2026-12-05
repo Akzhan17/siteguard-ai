@@ -77,7 +77,7 @@ def test_zone_page_records_real_detection_and_report_view_exports(monkeypatch, t
     zone.run()
     assert not zone.exception
     assert len(zone.get("download_button")) == 1
-    next(button for button in zone.button if button.label == "Record incident").click().run()
+    zone.run()
     assert not zone.exception
     store = InspectionStore("test", db_path)
     assert len(store.incidents()[0]["workers_inside"]) == store.list()[0]["summary"]["people"] > 0
@@ -137,5 +137,6 @@ def test_public_catalogue_renders_without_private_records(monkeypatch, tmp_path)
 
     app = AppTest.from_function(render).run()
     assert not app.exception
-    assert "No verified project coordinates" in app.caption[0].value
+    assert any("No verified project coordinates" in item.value for item in app.caption)
+    assert any("risk levels are fictional" in item.value for item in app.caption)
     assert len(app.get("plotly_chart")) == 1

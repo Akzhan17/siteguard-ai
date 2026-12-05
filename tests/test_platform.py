@@ -68,6 +68,7 @@ def test_telegram_rejects_unreviewed_and_deduplicates_reviewed_alerts(monkeypatc
     monkeypatch.setenv("QORGAN_TELEGRAM_TOKEN", "mock-token")
     monkeypatch.setenv("QORGAN_TELEGRAM_CHAT_IDS", "mock-recipient")
     monkeypatch.setenv("QORGAN_TELEGRAM_COOLDOWN", "60")
+    monkeypatch.setenv("QORGAN_WEBSITE_URL", "https://qorgan.example")
     store = Workspace("local", tmp_path / "alerts.sqlite3")
     sends = []
     def mock_send(token, recipient, message):

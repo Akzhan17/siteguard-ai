@@ -1,7 +1,7 @@
 FROM python:3.11-slim-bookworm
 WORKDIR /app
 RUN python -m pip install --no-cache-dir --upgrade pip==26.3 setuptools==84.1.0 \
-    && python -m pip install --no-cache-dir fastapi==0.165.1 starlette==1.10.0 uvicorn==0.34.3 \
+    && python -m pip install --no-cache-dir fastapi==0.165.1 starlette==1.10.0 uvicorn==0.55.0 \
     && python -m pip check && useradd -m operator
 COPY services services
 COPY scripts scripts

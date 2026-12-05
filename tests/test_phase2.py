@@ -79,7 +79,7 @@ def test_ui_catalog_covers_static_labels_in_all_languages():
     from scripts.fetch_model import ROOT
     from src.i18n import phrases
     keys = set()
-    for file in [ROOT / "app.py", *(ROOT / "src").glob("*views.py")]:
+    for file in [ROOT / "app.py", ROOT / "src/demo_view.py", *(ROOT / "src").glob("*views.py")]:
         for call in ast.walk(ast.parse(file.read_text())):
             if (isinstance(call, ast.Call) and isinstance(call.func, ast.Name) and call.func.id == "t"
                     and call.args and isinstance(call.args[0], ast.Constant)):
@@ -97,19 +97,19 @@ def test_ui_catalog_covers_static_labels_in_all_languages():
 
 
 @pytest.mark.parametrize("locale", ("kk", "ru", "en"))
-def test_saved_evaluation_renders_without_dataset(locale):
+def test_live_demo_renders_without_a_service(locale):
     from streamlit.testing.v1 import AppTest
     from src.i18n import translate
 
     ui = AppTest.from_string("""
-from src.platform_views import dataset_page
-dataset_page(None, False)
+from src.demo_view import live_demo_page
+live_demo_page(None)
 """, default_timeout=15)
     ui.session_state["locale"] = locale
     ui.run()
     assert not ui.exception
-    assert ui.expander[0].label == translate("200-image validation subset", locale)
-    assert len(ui.get("plotly_chart")) == 2
+    assert any(translate("Live Demo", locale) in block.body for block in ui.get("html"))
+    assert ui.text_area[0].label == translate("Editable demo polygon preset", locale)
 
 
 def test_key_rotation_clears_all_private_widget_state(monkeypatch, tmp_path):

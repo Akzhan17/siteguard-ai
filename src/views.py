@@ -17,14 +17,11 @@ from src.images import ImageError, decode_image
 from src.i18n import t
 from src.inspection import inspect_image
 from src.model_loader import ModelError
+from src.observations import RISK_LEVELS, display_level, register_photo
 from src.reports import LOCAL_ZONE, local_date, report_json
-from src.risks import PRIORITIES
 from src.safety import COMPLIANT, REVIEW, STATUSES
 
 ASSETS = ROOT / "assets"
-EVALUATION_ASSETS = ASSETS / "evaluation"
-METRIC_LABELS = {"precision": "Precision", "recall": "Recall", "f1": "F1",
-                 "map50": "mAP50", "map50_95": "mAP50–95"}
 SAMPLES = {
     "Earthworks": "earthworks.jpg",
     "Workers on steel beams": "beams.jpg",
@@ -175,15 +172,16 @@ def _recent_rows(reports):
 
 
 def _risk_chart(open_issues):
-    distribution = Counter(issue.priority for issue in open_issues)
+    distribution = Counter(display_level(issue.priority) if hasattr(issue, "priority") else display_level(issue["level"])
+                           for issue in open_issues)
     if not distribution:
         st.html(f'<div class="sg-empty-chart"><strong>{t("No open risks")}</strong>'
                 f'<span>{t("Risk issues appear here after they are saved.")}</span></div>')
         return
-    priorities = PRIORITIES[::-1]
+    priorities = RISK_LEVELS
     figure = go.Figure(go.Bar(
         x=[distribution[priority] for priority in priorities], y=[t(priority) for priority in priorities], orientation="h",
-        marker_color=["#ed7770", "#ec9357", "#ecc479", "#8fb2a5"],
+        marker_color=["#ff615f", "#ffac58", "#52d6a7"],
         hovertemplate="%{y} · %{x}<extra></extra>",
     ))
     figure.update_yaxes(automargin=True, autorange="reversed")
@@ -241,15 +239,15 @@ def dashboard_page(store, inspection_page, history_page):
             (t("Completed inspections"), len(reports) + len(videos), "", "navy"),
             (t("Open risks"), sum(row["status"] in ("Open", "In Progress") for row in central), "", "orange"),
             (t("Resolved"), sum(row["status"] == "Resolved" for row in central), "", "green"),
-            (t("High-risk issues"), sum(row["level"] == "High" and row["status"] in ("Open", "In Progress")
+            (t("High-risk issues"), sum(display_level(row["level"]) == "High" and row["status"] in ("Open", "In Progress")
                                         for row in central), t("Reviewed open risks"), "orange"),
         ])
     issues = [issue for issue in _read_workspace(store, "risks") if issue.status != "Closed"]
     active = sum(incident["status"] == "Active" and incident.get("review_status") == "Confirmed" for incident in incidents)
     pending = sum(incident["status"] == "Active" and incident.get("review_status") != "Confirmed" for incident in incidents)
-    critical = sum(row["level"] == "Critical" and row["status"] in ("Open", "In Progress") for row in central)
+    high = sum(display_level(row["level"]) == "High" and row["status"] in ("Open", "In Progress") for row in central)
     if not hasattr(store, "records"):
-        critical = sum(issue.priority == "Critical" for issue in issues)
+        high = sum(display_level(issue.priority) == "High" for issue in issues)
     fleet = equipment_snapshot()
     normal = sum(item["status"] == "Normal" for item in fleet)
     summaries = [report["summary"] for report in reports]
@@ -260,20 +258,12 @@ def dashboard_page(store, inspection_page, history_page):
         distribution.update(summary["distribution"])
 
     _header(t("Safety workspace"), "Qorgan-AI", t("Intelligent Construction Safety & Monitoring Platform"))
-    benchmark = EVALUATION_ASSETS / "metrics.json"
-    if benchmark.is_file():
-        import json
-        measured = json.loads(benchmark.read_text(encoding="utf-8"))
-        with st.expander(t("200-image validation subset")):
-            st.caption(t("Training-data independence could not be established."))
-            _metrics([(label, f"{measured['metrics'][key]:.1%}", "", "navy")
-                      for key, label in METRIC_LABELS.items()])
     _metrics([
         (t("Workers detected"), totals["people"], "Detections across saved inspections", "navy"),
         (t("Potential PPE violations"), totals["violations"], "Flagged for on-site verification", "red"),
         (t("Active safety incidents"), active, "Logged danger-zone incidents", "orange"),
         (t("Zone observations awaiting review"), pending, "", "orange"),
-        (t("Critical risk issues"), critical, "Reviewed open risks" if hasattr(store, "records") else "Open issues scoring 75 or higher", "red"),
+        (t("High risk"), high, "Reviewed open risks", "red"),
         (t("Equipment health"), f"{normal}/{len(fleet)} {t('Normal')}", "Simulated sample fleet", "orange"),
     ])
     with st.container(key="dashboard_hero"):
@@ -304,7 +294,7 @@ def dashboard_page(store, inspection_page, history_page):
     risk_col, events_col = st.columns(2)
     with risk_col, st.container(key="risk_panel"):
         st.markdown('### ' + t('Open risk distribution'))
-        _risk_chart(issues)
+        _risk_chart([*issues, *(row for row in central if row["status"] not in ("Resolved", "Rejected"))])
     with events_col, st.container(key="events_panel"):
         st.markdown('### ' + t('Recent safety events'))
         if reports or incidents:
@@ -313,11 +303,11 @@ def dashboard_page(store, inspection_page, history_page):
             st.caption(t('Events appear after an inspection or incident is saved.'))
     if central or assessments or reports:
         if central:
-            trends = Counter((row["created_at"][:10], row["level"]) for row in central)
+            trends = Counter((row["created_at"][:10], display_level(row["level"])) for row in central)
             days = sorted({item[0] for item in trends})
             st.markdown("### " + t("Risk trends"))
             _plot(go.Figure([go.Bar(name=t(level), x=days, y=[trends[day, level] for day in days])
-                             for level in ("Low", "Medium", "High", "Critical")]))
+                             for level in reversed(RISK_LEVELS)]))
             hazards = Counter(row["hazard"] for row in central)
             st.markdown("### " + t("Most frequent hazards"))
             _plot(go.Figure(go.Bar(x=list(hazards), y=list(hazards.values()), marker_color="#59ba9e")))
@@ -492,6 +482,7 @@ def inspection_page(store, *, admin=False):
                 st.session_state.latest_inspection = current
                 if store:
                     store.save(report)
+                    register_photo(store, report)
                     current["saved"] = True
             st.rerun()
         except ModelError as error:
@@ -504,6 +495,7 @@ def inspection_page(store, *, admin=False):
             if st.button(t("Retry saving")):
                 try:
                     store.save(current["report"])
+                    register_photo(store, current["report"])
                     current["saved"] = True
                     st.rerun()
                 except (OSError, sqlite3.Error):
@@ -521,6 +513,17 @@ def history_page(store, inspection_page, *, admin=False):
     _header(t("Safety workspace"), t("Inspection history"), t("Open, compare or remove saved inspection reports."))
     if os.getenv("SITEGUARD_PUBLIC_DEMO") == "1":
         st.caption(t('Public demo history is scoped to this live browser session.'))
+    if hasattr(store, "records"):
+        videos = {row["id"]: row for row in store.records("video-inspection")}
+        if videos:
+            from src.demo_view import show_demo_result
+
+            with st.expander(t("Video inspection history")):
+                selected = st.selectbox(t("Video inspection"), tuple(videos), format_func=lambda key: (
+                    f"{videos[key]['filename']} · {local_date(videos[key]['created_at'])}"
+                ))
+                session = st.session_state.get("live_demo_result") or {}
+                show_demo_result(videos[selected], session.get("video") if session.get("id") == selected else None)
     reports = _history(store)
     if not reports:
         with st.container(key="history_empty"):
@@ -573,16 +576,15 @@ def history_page(store, inspection_page, *, admin=False):
 
 
 def about_page():
-    _header(t("Project"), t("About Qorgan-AI"), t("A construction safety prototype for Qyzylorda Region, Kazakhstan."))
+    _header(t("Project"), t("About Qorgan-AI"),
+            t("A computer vision platform for construction safety and risk management."))
+    st.caption("INNOFEST QYZYLORDA 2026 · " + t("Construction Digital Solutions"))
     left, right = st.columns(2, gap="medium")
     with left, st.container(key="project_panel"):
-        st.subheader(t("Construction safety, one photo at a time"))
-        st.write(t("Use the inspection and risk records to support on-site review."))
-        st.caption("INNOFEST QYZYLORDA 2026 · " + t("Construction Digital Solutions"))
+        st.subheader(t("Photo and video analysis"))
+        st.write(t("Live Demo combines PPE and restricted-zone detection in uploaded recordings. "
+                   "Photo inspection and zone checks are also available separately."))
     with right, st.container(key="method_panel"):
-        st.subheader(t("How the AI works"))
-        st.write(t("The model finds people and PPE. The application matches helmets and vests to worker boxes and flags uncertain observations for review."))
-        st.caption("Python · Ultralytics YOLO · OpenCV · Streamlit · Plotly · SQLite / PostgreSQL")
-    with st.container(key="roadmap_panel"):
-        st.subheader(t("Roadmap"))
-        st.write(t("Field validation, calibrated camera deployments and individually attributable reviewer accounts."))
+        st.subheader(t("Safety operations"))
+        st.write(t("Safety observations go to Risk Management for classification and human review. "
+                   "The workspace includes construction site mapping, equipment assessment, safety reports and optional Telegram alerts."))

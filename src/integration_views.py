@@ -5,7 +5,8 @@ import streamlit as st
 
 from scripts.fetch_model import MODEL_NAME
 from src.i18n import t
-from src.notifications import deliver
+from src.notifications import approved_recipients, deliver, eligible_risk, telegram_ready
+from src.observations import display_level
 from src.platform_views import choose_project, project_choices
 from src.service_client import ServiceError, service_call
 from src.views import _header
@@ -97,18 +98,37 @@ def _video_progress(poll):
 
 
 def alerts_page(store, admin):
-    _header(t("Records"), t("Alerts & Notifications"), t("Reviewed risks and Telegram delivery history."))
+    st.subheader(t("Telegram"))
+    token = os.getenv("QORGAN_TELEGRAM_TOKEN")
+    recipients = approved_recipients()
+    st.write(t("Bot token configured") if token else t("Bot token missing"))
+    st.write(f"{t('Approved recipients')} · {len(recipients)}")
+    st.caption(t("Medium-risk alerts enabled") if os.getenv("QORGAN_TELEGRAM_MEDIUM") == "1" else t("High-risk alerts only"))
+    with st.expander(t("Telegram setup")):
+        st.write(t("In BotFather, run /newbot. Ask approved recipients to start the bot. "
+                   "Store the bot token and approved chat IDs in the host secret settings."))
+        st.code("QORGAN_TELEGRAM_TOKEN\nQORGAN_TELEGRAM_CHAT_IDS\nQORGAN_WEBSITE_URL\nQORGAN_TELEGRAM_MEDIUM")
+        st.caption(t("Set the public HTTPS website URL. Set the optional Medium-risk setting to 1 to enable it."))
+        st.link_button("BotFather", "https://t.me/BotFather")
     if not admin or not store:
         st.caption(t("Administrator access is required."))
         return
-    risks = {risk["id"]: risk for risk in store.records("risk") if risk["human_verified"]
-             and risk["status"] in ("Open", "In Progress")
-             and (risk["level"] == "Critical" or risk["level"] == "High" and os.getenv("QORGAN_TELEGRAM_HIGH") == "1")}
+    if st.button(t("Test bot connection"), disabled=not token):
+        try:
+            ready = telegram_ready(token)
+        except (OSError, ValueError):
+            ready = False
+        if ready:
+            st.success(t("Bot connection verified."))
+        else:
+            st.error(t("Bot connection failed."))
+    risks = {risk["id"]: risk for risk in store.records("risk") if eligible_risk(risk)}
     projects = project_choices(store)
     pick = st.selectbox(t("Risk issue"), [None, *risks],
-                        format_func=lambda key: f"{risks[key]['hazard']} · {t(risks[key]['level'])}" if key else "—")
-    send = st.button(t("Send selected alert"), disabled=pick is None)
-    test = st.button(t("Send test notification"))
+                        format_func=lambda key: f"{risks[key]['hazard']} · {t(display_level(risks[key]['level']))}" if key else "—")
+    approved = st.checkbox(t("I authorize a message to the configured recipients"))
+    send = st.button(t("Send selected alert"), disabled=not (pick and token and recipients and approved))
+    test = st.button(t("Send test notification"), disabled=not (token and recipients and approved))
     if send or test:
         risk = risks.get(pick, {})
         try:

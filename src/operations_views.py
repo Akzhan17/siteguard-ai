@@ -104,23 +104,31 @@ def _zone_results(store, report, polygon, workers, *, annotated=None):
              t("Foot point (px)"): ", ".join(f"{value:.1f}" for value in worker["foot_xy"])}
             for worker in occupied
         ], hide_index=True, width="stretch")
-        if st.button(t("Record incident"), icon=":material/save:", disabled=store is None):
+        if store:
             try:
+                from src.observations import register_observations
                 incident = zone_incident(report, polygon, occupied)
-                incident.update(review_status="Pending Review", project_id=report.get("project_id"))
-                if annotated is not None and not any(row["id"] == incident["id"] for row in store.incidents()):
-                    import io
-                    from src.evidence import save_evidence
-                    buffer = io.BytesIO()
-                    annotated.save(buffer, "PNG")
-                    incident["evidence_key"] = save_evidence(buffer.getvalue(), "image/png", ".png")
-                if store.record_incident(report, incident):
-                    st.success(t('Incident recorded.'))
-                else:
-                    st.info(t('This polygon has already been recorded for this inspection.'))
+                saved = next((row for row in store.incidents() if row["id"] == incident["id"]), None)
+                if not saved:
+                    incident.update(review_status="Pending Review", project_id=report.get("project_id"))
+                    if annotated is not None:
+                        import io
+                        from src.evidence import save_evidence
+                        buffer = io.BytesIO()
+                        annotated.save(buffer, "PNG")
+                        try:
+                            incident["evidence_key"] = save_evidence(buffer.getvalue(), "image/png", ".png")
+                        except (OSError, KeyError, ValueError):
+                            st.warning(t("Evidence could not be saved."))
+                    store.record_incident(report, incident)
+                    saved = incident
+                register_observations(store, "Danger Zones",
+                                      {**report, "annotated_key": saved.get("evidence_key")},
+                                      [{"type": "Danger zone occupancy", "count": len(occupied)}],
+                                      evidence_id=incident["id"])
             except (OSError, KeyError, ValueError, sqlite3.Error):
-                LOG.error("Could not save danger-zone incident")
-                st.error(t('The incident could not be saved. Please retry.'))
+                LOG.error("Could not save danger-zone observations")
+                st.error(t("The incident could not be saved. Please retry."))
     elif workers:
         st.success(t('No detected worker foot points are inside this polygon.'))
     else:
@@ -246,7 +254,7 @@ def equipment_page():
             ], hide_index=True, width="stretch")
 
 
-def safety_reports_page(store):
+def safety_reports_page(store, *, risk_rows=None):
     _header(t("Site operations"), t("Safety reports"), t("Export inspection evidence and a snapshot of the workspace."))
     reports = _history(store)
     latest = st.session_state.get("latest_inspection")
@@ -265,7 +273,17 @@ def safety_reports_page(store):
     incidents = _read_workspace(store, "incidents")
     report = make_safety_report(by_id.get(selection), incidents, issues, equipment_snapshot(), qyzylorda_today())
     if hasattr(store, "records"):
-        report["central_risks"] = store.records("risk")
+        report["central_risks"] = store.records("risk") if risk_rows is None else risk_rows
+        if risk_rows is not None:
+            report["risk_assessment"] = [row for row in risk_rows if row.get("legacy_id")]
+            report["risk_summary"] = {
+                level: {"detected": sum(row["level"] == level and row["source"] != "Manual" for row in risk_rows),
+                        "resolved": sum(row["level"] == level and row["status"] == "Resolved" for row in risk_rows)}
+                for level in ("High", "Medium", "Low")
+            }
+            st.dataframe([{t("Risk level"): t(level), t("Detected"): counts["detected"],
+                           t("Resolved"): counts["resolved"]}
+                          for level, counts in report["risk_summary"].items()], hide_index=True)
         report["equipment_assessments"] = store.records("equipment-assessment")
         report["brand"] = "Qorgan-AI"
         report["language"] = st.session_state.get("locale", "en")
@@ -282,6 +300,8 @@ def safety_reports_page(store):
     ])
     st.markdown('### ' + t('Summary recommendations'))
     for recommendation in report["recommendations"]:
+        if risk_rows is not None and recommendation == "Assign corrective actions for outstanding high and critical risks.":
+            recommendation = "Assign corrective actions for outstanding high risks."
         st.write(f"• {t(recommendation)}")
     st.download_button(
         t("Download safety report"), report_json(report), file_name="qorgan-safety-report.json",

@@ -83,7 +83,7 @@ def zone_incident(report: dict, polygon: Polygon, occupied: list[dict]) -> dict:
     }
 
 
-def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *, grid=False, locale="en") -> Image.Image:
+def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *, grid=False, locale="en", red=False) -> Image.Image:
     width, height = image.size
     line = max(2, round(max(image.size) / 400))
     from src.images import overlay_font
@@ -104,7 +104,8 @@ def draw_zone(image: Image.Image, polygon: Polygon | None = None, workers=(), *,
                 draw.text(anchor, str(percent), fill="white", font=font, stroke_width=2, stroke_fill="#151515")
     if polygon:
         vertices = [pixels(point) for point in polygon]
-        draw.polygon(vertices, fill=(255, 128, 43, 65), outline="#ff994f", width=line * 2)
+        fill, outline = ((255, 40, 42, 65), "#ff615f") if red else ((255, 128, 43, 65), "#ff994f")
+        draw.polygon(vertices, fill=fill, outline=outline, width=line * 2)
         if grid:
             for index, vertex in enumerate(vertices, 1):
                 draw.text(vertex, str(index), fill="white", font=font, stroke_width=2, stroke_fill="#171717")

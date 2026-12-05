@@ -8,10 +8,11 @@ import streamlit as st
 
 from scripts.fetch_model import ROOT
 from src.i18n import LANGUAGES, t
-from src.integration_views import alerts_page, video_panel
-from src.operations_views import danger_zone_page, equipment_page, risk_page, safety_reports_page
+from src.demo_view import live_demo_page
+from src.integration_views import alerts_page
+from src.operations_views import danger_zone_page, equipment_page, safety_reports_page
 from src.platform_store import Workspace
-from src.platform_views import construction_map, dataset_page, equipment_register, review_register, settings_page
+from src.platform_views import construction_map, equipment_register, review_register, settings_page
 from src.views import about_page, dashboard_page, history_page, inspection_page, sidebar_brand, styles
 
 st.set_page_config(
@@ -51,7 +52,10 @@ def dashboard():
 
 def inspection():
     inspection_page(store, admin=admin)
-    video_panel(store, admin)
+
+
+def demo():
+    live_demo_page(store, admin=admin)
 
 
 def history():
@@ -63,9 +67,13 @@ def danger_zones():
 
 
 def risks():
-    review_register(store)
-    with st.expander(t("Daily Risk Assessment")):
-        risk_page(store)
+    register_tab, reports_tab, telegram_tab = st.tabs([t("Central risk register"), t("Safety Reports"), t("Telegram")])
+    with register_tab:
+        filtered = review_register(store, admin=admin)
+    with reports_tab:
+        safety_reports_page(store, risk_rows=filtered)
+    with telegram_tab:
+        alerts_page(store, admin)
 
 
 def equipment():
@@ -74,47 +82,25 @@ def equipment():
         equipment_page()
 
 
-def safety_reports():
-    safety_reports_page(store)
-
-
 def projects():
     construction_map(store, admin)
-
-
-def datasets():
-    dataset_page(store, admin)
-
-
-def alerts():
-    alerts_page(store, admin)
-
-
-def settings():
-    settings_page(store, admin)
 
 
 inspection_route = st.Page(inspection, title=t("AI Inspection"), icon=":material/document_scanner:", url_path="inspection")
 history_route = st.Page(history, title=t("Inspection History"), icon=":material/history:", url_path="history")
 
-navigation = st.navigation({
-    t("Workspace"): [
-        st.Page(dashboard, title=t("Overview"), icon=":material/dashboard:", default=True),
-        st.Page(projects, title=t("Kyzylorda Construction Map"), icon=":material/map:", url_path="construction-map"),
-        inspection_route,
-        st.Page(danger_zones, title=t("Danger Zones"), icon=":material/warning:", url_path="danger-zones"),
-        st.Page(risks, title=t("Risk Management"), icon=":material/checklist:", url_path="risk-assessment"),
-        st.Page(equipment, title=t("Equipment Health"), icon=":material/construction:", url_path="equipment"),
-    ],
-    t("Records"): [
-        st.Page(datasets, title=t("Dataset & Model Evaluation"), icon=":material/analytics:", url_path="evaluation"),
-        st.Page(alerts, title=t("Alerts & Notifications"), icon=":material/notifications:", url_path="alerts"),
-        st.Page(safety_reports, title=t("Safety Reports"), icon=":material/summarize:", url_path="reports"),
-        history_route,
-    ],
-    t("Project"): [
-        st.Page(settings, title=t("Settings"), icon=":material/settings:", url_path="settings"),
-        st.Page(about_page, title=t("About Qorgan-AI"), icon=":material/info:", url_path="about"),
-    ],
-})
+navigation = st.navigation([
+    st.Page(dashboard, title=t("Dashboard"), icon=":material/dashboard:", default=True),
+    st.Page(demo, title=t("Live Demo"), icon=":material/movie:", url_path="live-demo"),
+    inspection_route,
+    st.Page(danger_zones, title=t("Danger Zone"), icon=":material/warning:", url_path="danger-zones"),
+    st.Page(projects, title=t("Construction Map"), icon=":material/map:", url_path="construction-map"),
+    st.Page(risks, title=t("Risk Management"), icon=":material/checklist:", url_path="risk-assessment"),
+    st.Page(equipment, title=t("Equipment Health"), icon=":material/construction:", url_path="equipment"),
+    history_route,
+    st.Page(about_page, title=t("About Qorgan-AI"), icon=":material/info:", url_path="about"),
+])
+if key:
+    with st.sidebar.expander(t("Workspace settings")):
+        settings_page(store, admin)
 navigation.run()
