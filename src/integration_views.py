@@ -1,10 +1,11 @@
 import json
 import os
+from hashlib import sha256
 
 import streamlit as st
 
 from scripts.fetch_model import MODEL_NAME
-from src.i18n import t
+from src.i18n import LANGUAGES, t
 from src.notifications import approved_recipients, deliver, eligible_risk, telegram_ready
 from src.observations import display_level
 from src.platform_views import choose_project, project_choices
@@ -99,40 +100,71 @@ def _video_progress(poll):
 
 def alerts_page(store, admin):
     st.subheader(t("Telegram"))
-    token = os.getenv("QORGAN_TELEGRAM_TOKEN")
-    recipients = approved_recipients()
-    st.write(t("Bot token configured") if token else t("Bot token missing"))
-    st.write(f"{t('Approved recipients')} · {len(recipients)}")
-    st.caption(t("Medium-risk alerts enabled") if os.getenv("QORGAN_TELEGRAM_MEDIUM") == "1" else t("High-risk alerts only"))
-    with st.expander(t("Telegram setup")):
-        st.write(t("In BotFather, run /newbot. Ask approved recipients to start the bot. "
-                   "Store the bot token and approved chat IDs in the host secret settings."))
-        st.code("QORGAN_TELEGRAM_TOKEN\nQORGAN_TELEGRAM_CHAT_IDS\nQORGAN_WEBSITE_URL\nQORGAN_TELEGRAM_MEDIUM")
-        st.caption(t("Set the public HTTPS website URL. Set the optional Medium-risk setting to 1 to enable it."))
-        st.link_button("BotFather", "https://t.me/BotFather")
     if not admin or not store:
         st.caption(t("Administrator access is required."))
         return
+    token = os.getenv("QORGAN_TELEGRAM_TOKEN")
+    recipients = approved_recipients()
+    configured = bool(token and recipients)
+    fingerprint = sha256(token.encode()).hexdigest() if token else None
     if st.button(t("Test bot connection"), disabled=not token):
         try:
             ready = telegram_ready(token)
         except (OSError, ValueError):
             ready = False
-        if ready:
-            st.success(t("Bot connection verified."))
-        else:
-            st.error(t("Bot connection failed."))
+        st.session_state.telegram_connection = (fingerprint, ready)
+    checked_key, ready = st.session_state.get("telegram_connection", (None, None))
+    if not token:
+        st.warning(t("Bot token missing"))
+    elif checked_key != fingerprint:
+        st.info(t("Bot connection not checked"))
+    elif ready:
+        st.success(t("Bot connection verified."))
+    else:
+        st.error(t("Bot connection failed."))
+    st.write(f"{t('Approved recipients')} · {len(recipients)}")
+    with st.expander(t("Telegram setup")):
+        st.write(t("In BotFather, run /newbot. Ask approved recipients to start the bot. "
+                   "Store the bot token and approved chat IDs in the host secret settings."))
+        st.code("QORGAN_TELEGRAM_TOKEN\nQORGAN_TELEGRAM_CHAT_IDS\nQORGAN_WEBSITE_URL\nQORGAN_TELEGRAM_MEDIUM")
+        st.caption(t("The website link and manual Medium-risk alerts are optional."))
+        st.link_button("BotFather", "https://t.me/BotFather")
+
+    config = store.get("settings", "telegram-alerts") or {}
+    locale = config.get("locale", st.session_state.get("locale", "kk"))
+    with st.form("telegram-alert-settings"):
+        automatic = st.checkbox(t("Enable automatic High-risk alerts"), value=config.get("automatic", False))
+        st.caption(t("New High-risk observations are sent with their current review status."))
+        selected_locale = st.selectbox(t("Alert language"), tuple(LANGUAGES),
+                                       index=tuple(LANGUAGES).index(locale), format_func=LANGUAGES.__getitem__)
+        if st.form_submit_button(t("Save Telegram settings")):
+            if automatic and not configured:
+                st.warning(t("Configure Telegram before sending notifications."))
+            else:
+                settings = {"automatic": automatic, "locale": selected_locale}
+                try:
+                    if config:
+                        store.revise("settings", config, settings)
+                    elif not store.add("settings", settings, identifier="telegram-alerts"):
+                        raise ValueError("This record changed. Reload the page and retry.")
+                except ValueError as error:
+                    st.warning(t(str(error)))
+                else:
+                    locale = selected_locale
+                    st.success(t("Telegram settings saved."))
+
     risks = {risk["id"]: risk for risk in store.records("risk") if eligible_risk(risk)}
     projects = project_choices(store)
     pick = st.selectbox(t("Risk issue"), [None, *risks],
                         format_func=lambda key: f"{risks[key]['hazard']} · {t(display_level(risks[key]['level']))}" if key else "—")
     approved = st.checkbox(t("I authorize a message to the configured recipients"))
-    send = st.button(t("Send selected alert"), disabled=not (pick and token and recipients and approved))
-    test = st.button(t("Send test notification"), disabled=not (token and recipients and approved))
+    send = st.button(t("Send selected alert"), disabled=not (pick and configured and approved))
+    test = st.button(t("Send test notification"), disabled=not (configured and approved))
     if send or test:
         risk = risks.get(pick, {})
         try:
-            result = deliver(store, risk, projects.get(risk.get("project_id"), {}).get("name"), test=test)
+            result = deliver(store, risk, projects.get(risk.get("project_id"), {}).get("name"),
+                             test=test, locale=locale)
             st.write([t(row["status"]) for row in result] or t("An unchanged alert or cooldown prevented delivery."))
         except ValueError as error:
             st.warning(t(str(error)))

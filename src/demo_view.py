@@ -95,7 +95,7 @@ def live_demo_page(store, *, admin=False):
                 matches = True
                 if store:
                     store.add("video-inspection", report, identifier=identifier)
-                    register_observations(store, "Live Demo", report, report["events"])
+                    register_observations(store, "Live Demo", report, report["events"], notify=admin)
                 bar.progress(100, text=t("Analysis complete"))
             except (ValueError, ModelError, OSError, subprocess.TimeoutExpired) as error:
                 st.error(t(str(error)) if isinstance(error, (ValueError, ModelError)) else t("Video processing failed."))

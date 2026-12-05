@@ -16,7 +16,7 @@ Qorgan-AI is a computer vision platform for construction safety and risk managem
 - **Live Demo** analyzes an uploaded MP4 for people, helmets, vests, supported missing PPE and restricted-zone occupancy. Edit the preset polygon against the first frame, then select **Start Demo**. The annotated playback shows synchronized counts and events.
 - **AI Inspection** and **Danger Zone** provide separate photo workflows. Observations enter **Risk Management** automatically for human review, with three severity levels and downloadable reports.
 - **Construction Map** combines source-linked projects and explicitly fictional demo scenarios. **Equipment Health** and **Inspection History** keep assessment and inspection records accessible.
-- **Risk Management → Telegram** shows connection status, setup instructions and delivery history. Approved operators can send reviewed alerts.
+- **Risk Management → Telegram** lets operators check the bot connection, send an approved test, and enable automatic High-risk notifications for AI Inspection, Danger Zone and Live Demo. Automatic notifications show the current review status. Set the token and approved chat IDs in Streamlit Secrets.
 
 ## Online demonstration
 

@@ -43,6 +43,44 @@ def test_private_evidence_keys_and_operator_test(monkeypatch, tmp_path):
         assert send.call_count == 1
 
 
+def test_telegram_panel_requires_an_operator_and_saves_alert_settings(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    monkeypatch.setenv("QORGAN_TELEGRAM_TOKEN", "fake")
+    monkeypatch.setenv("QORGAN_TELEGRAM_CHAT_IDS", "approved")
+    path = tmp_path / "workspace.db"
+    ui = AppTest.from_string(f"""
+from pathlib import Path
+import streamlit as st
+from src.integration_views import alerts_page
+from src.platform_store import Workspace
+
+alerts_page(Workspace('local', Path({str(path)!r})), st.session_state.get('operator', False))
+""")
+    ui.run()
+    assert not ui.exception and not ui.button
+    ui.session_state["operator"] = True
+    with patch("src.integration_views.telegram_ready", return_value=True) as connection:
+        ui.run()
+        assert ui.info[0].value == "Bot connection not checked"
+        next(button for button in ui.button if button.label == "Test bot connection").click().run()
+        connection.assert_called_once_with("fake")
+        assert ui.success[0].value == "Bot connection verified."
+
+    assert next(button for button in ui.button if button.label == "Send test notification").disabled
+    next(box for box in ui.checkbox if box.label == "Enable automatic High-risk alerts").check()
+    next(box for box in ui.selectbox if box.label == "Alert language").select("ru")
+    next(button for button in ui.button if button.label == "Save Telegram settings").click().run()
+    assert not ui.exception
+    saved = Workspace("local", path).get("settings", "telegram-alerts")
+    assert saved["automatic"] is True and saved["locale"] == "ru"
+    with patch("src.integration_views.deliver", return_value=[{"status": "Sent"}]) as deliver_test:
+        next(box for box in ui.checkbox if box.label == "I authorize a message to the configured recipients").check().run()
+        next(button for button in ui.button if button.label == "Send test notification").click().run()
+        assert not ui.exception
+        assert deliver_test.call_args.kwargs == {"test": True, "locale": "ru"}
+
+
 def test_storage_uses_private_object_read_endpoint(monkeypatch):
     monkeypatch.setenv("QORGAN_STORAGE_URL", "https://storage.example.test")
     monkeypatch.setenv("QORGAN_STORAGE_BUCKET", "qorgan-evidence")

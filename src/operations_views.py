@@ -82,7 +82,7 @@ def danger_zone_page(store, *, admin=False):
             if report is not None and polygon:
                 download_image(draw_zone(image, polygon, workers, locale=locale) if grid else annotated, f"qorgan-zone-{report['inspection_id']}.png", key="zone")
         if report is not None and polygon:
-            _zone_results(store, report, polygon, workers, annotated=annotated if admin else None)
+            _zone_results(store, report, polygon, workers, annotated=annotated if admin else None, admin=admin)
     else:
         with preview:
             st.info(t('Select a photo to preview the polygon.'))
@@ -91,7 +91,7 @@ def danger_zone_page(store, *, admin=False):
     _incident_register(store, admin=admin)
 
 
-def _zone_results(store, report, polygon, workers, *, annotated=None):
+def _zone_results(store, report, polygon, workers, *, annotated=None, admin=False):
     occupied = [worker for worker in workers if worker["inside"]]
     _metrics([
         (t("Workers inside zone"), len(occupied), "Boundary points count as inside", "red" if occupied else "green"),
@@ -125,7 +125,7 @@ def _zone_results(store, report, polygon, workers, *, annotated=None):
                 register_observations(store, "Danger Zones",
                                       {**report, "annotated_key": saved.get("evidence_key")},
                                       [{"type": "Danger zone occupancy", "count": len(occupied)}],
-                                      evidence_id=incident["id"])
+                                      evidence_id=incident["id"], notify=admin)
             except (OSError, KeyError, ValueError, sqlite3.Error):
                 LOG.error("Could not save danger-zone observations")
                 st.error(t("The incident could not be saved. Please retry."))

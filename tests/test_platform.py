@@ -5,6 +5,7 @@ import pytest
 from src.catalogue import public_projects
 from src.i18n import translate
 from src.notifications import deliver
+from src.observations import register_observations
 from src.platform_store import Workspace
 from src.workflows import equipment_assessment, priority, project_data, propose_risk, review_risk
 
@@ -82,6 +83,54 @@ def test_telegram_rejects_unreviewed_and_deduplicates_reviewed_alerts(monkeypatc
     assert deliver(store, opened, "Test site", send=mock_send, now=lambda: 100)[0]["status"] == "Sent"
     assert deliver(store, {**opened, "revision": 3}, "Test site", send=mock_send, now=lambda: 200) == []
     assert len(sends) == 1 and "Qorgan-AI" in sends[0] and "mock-token" not in sends[0]
+
+
+@pytest.mark.parametrize("locale", ["kk", "ru", "en"])
+def test_automatic_telegram_alerts_are_opt_in_localized_and_deduplicated(monkeypatch, tmp_path, locale):
+    monkeypatch.setenv("QORGAN_TELEGRAM_TOKEN", "mock-token")
+    monkeypatch.setenv("QORGAN_TELEGRAM_CHAT_IDS", "mock-chat-id,mock-chat-id")
+    monkeypatch.delenv("QORGAN_WEBSITE_URL", raising=False)
+    messages = []
+
+    def send(token, recipient, message):
+        assert (token, recipient) == ("mock-token", "mock-chat-id")
+        messages.append(message)
+        return True
+
+    monkeypatch.setattr("src.notifications.telegram_send", send)
+    store = Workspace("local", tmp_path / "workspace.sqlite3")
+    project = store.add("project", {"name": "Test project"})
+    report = {"inspection_id": "first", "filename": "sample.jpg", "project_id": project["id"],
+              "created_at": "2026-12-05T08:30:00Z"}
+    helmet = {"type": "Missing helmet", "count": 1}
+    register_observations(store, "AI Inspection", report, [helmet], notify=True)
+    assert messages == []
+    store.add("settings", {"automatic": True, "locale": locale}, identifier="telegram-alerts")
+    register_observations(store, "AI Inspection", report, [helmet], notify=True)
+    register_observations(store, "AI Inspection", {**report, "inspection_id": "public"}, [helmet])
+    assert messages == []
+    assert deliver(store, {}, None, test=True, locale=locale)[0]["status"] == "Sent"
+    assert translate("Test notification", locale) in messages.pop()
+
+    for source, hazard, offset in (("AI Inspection", "Missing helmet", None),
+                                   ("Danger Zones", "Danger zone occupancy", None),
+                                   ("Live Demo", "Missing helmet", 2.0)):
+        new_report = {**report, "inspection_id": source}
+        event = {"type": hazard, "count": 1, "timestamp_seconds": offset}
+        register_observations(store, source, new_report, [event], notify=True)
+        register_observations(store, source, new_report, [event], notify=True)
+        assert f"{translate('Description', locale)}: {translate(hazard, locale)}" in messages[-1]
+        assert f"{translate('Source', locale)}: {translate(source, locale)}" in messages[-1]
+        assert f"{translate('Review status', locale)}: {translate('Pending Review', locale)}" in messages[-1]
+        assert f"{translate('Project', locale)}: Test project" in messages[-1]
+        assert report["created_at"] in messages[-1]
+    register_observations(store, "Live Demo", report, [{"type": "Missing safety vest", "count": 1}], notify=True)
+    assert len(messages) == 3
+    assert "DEMO" not in messages[0] and "DEMO" not in messages[1]
+    assert "DEMO" in messages[2] and "+2.0 s" in messages[2]
+    history = store.records("notification")
+    assert len(history) == 4 and all(row["status"] == "Sent" for row in history)
+    assert "mock-chat-id" not in repr(history) and "mock-token" not in repr(history)
 
 
 def test_geojson_requires_longitude_latitude_and_closed_rings():

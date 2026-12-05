@@ -625,6 +625,7 @@ Resolution status|Шешілу күйі|Статус устранения
 Historical|Тарихи|Архивная запись
 Historical score|Тарихи балл|Исторический балл
 High risk|Жоғары тәуекел|Высокий риск
+Medium risk|Орташа тәуекел|Средний риск
 Map layer|Карта қабаты|Слой карты
 Street|Көшелер|Улицы
 Satellite|Спутник|Спутник
@@ -654,6 +655,15 @@ Set the public HTTPS website URL. Set the optional Medium-risk setting to 1 to e
 Test bot connection|Бот байланысын тексеру|Проверить подключение бота
 Bot connection verified.|Бот байланысы расталды.|Подключение бота подтверждено.
 Bot connection failed.|Ботпен байланысу мүмкін болмады.|Не удалось подключиться к боту.
+Bot connection not checked|Бот байланысы тексерілмеген|Подключение бота не проверено
+The website link and manual Medium-risk alerts are optional.|Сайт сілтемесі мен орташа тәуекел туралы қолмен жіберілетін хабарламалар міндетті емес.|Ссылка на сайт и ручная отправка уведомлений о среднем риске необязательны.
+Enable automatic High-risk alerts|Жоғары тәуекел туралы автоматты хабарламаларды қосу|Включить автоматические уведомления о высоком риске
+New High-risk observations are sent with their current review status.|Жоғары тәуекел туралы жаңа бақылаулар ағымдағы тексеру күйімен жіберіледі.|Новые наблюдения высокого риска отправляются с текущим статусом проверки.
+Alert language|Хабарлама тілі|Язык уведомлений
+Save Telegram settings|Telegram баптауларын сақтау|Сохранить настройки Telegram
+Telegram settings saved.|Telegram баптаулары сақталды.|Настройки Telegram сохранены.
+Test notification|Сынақ хабарламасы|Тестовое уведомление
+This risk is not eligible under the Telegram alert policy.|Бұл тәуекел Telegram хабарламаларын жіберу талаптарына сай емес.|Этот риск не соответствует правилам отправки уведомлений Telegram.
 I authorize a message to the configured recipients|Бапталған алушыларға хабарлама жіберуге рұқсат беремін|Разрешаю отправить сообщение настроенным получателям
 Configure the public Qorgan-AI HTTPS URL before sending alerts.|Хабарлама жібермес бұрын Qorgan-AI ашық HTTPS мекенжайын баптаңыз.|Перед отправкой настройте публичный HTTPS-адрес Qorgan-AI.
 Assign corrective actions for outstanding high risks.|Ашық жоғары тәуекелдерге түзету шараларын тағайындаңыз.|Назначьте корректирующие действия по открытым высоким рискам.

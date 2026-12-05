@@ -1,6 +1,7 @@
 """Translate supported detection evidence into reviewable workspace risks."""
 from collections import Counter
 from hashlib import sha256
+import logging
 
 from src.workflows import propose_risk
 
@@ -31,7 +32,7 @@ def risk_rules(store):
     return {**DEFAULT_RULES, **(config or {}).get("rules", {})}
 
 
-def register_observations(store, source, report, events, *, evidence_id=None):
+def register_observations(store, source, report, events, *, evidence_id=None, notify=False):
     if not hasattr(store, "add"):
         return
     evidence = evidence_id or report["inspection_id"]
@@ -46,9 +47,16 @@ def register_observations(store, source, report, events, *, evidence_id=None):
         risk.update(level=rules[hazard], score=None, count=event["count"], timestamp_seconds=seconds,
                     observed_at=report["created_at"], filename=report["filename"],
                     evidence_key=report.get("annotated_key"), demo=source == "Live Demo")
-        store.add("risk", risk, identifier=observation_id)
+        saved = store.add("risk", risk, identifier=observation_id)
+        if saved and notify and saved["level"] == "High":
+            from src.notifications import notify_high_risk
+
+            try:
+                notify_high_risk(store, saved)
+            except Exception:
+                logging.getLogger(__name__).warning("Could not record automatic Telegram delivery.")
 
 
-def register_photo(store, report):
+def register_photo(store, report, *, notify=False):
     events = [{"type": kind, "count": count} for kind, count in observation_counts(report["workers"]).items()]
-    register_observations(store, "AI Inspection", report, events)
+    register_observations(store, "AI Inspection", report, events, notify=notify)

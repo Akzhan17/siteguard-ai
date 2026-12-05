@@ -482,7 +482,7 @@ def inspection_page(store, *, admin=False):
                 st.session_state.latest_inspection = current
                 if store:
                     store.save(report)
-                    register_photo(store, report)
+                    register_photo(store, report, notify=admin)
                     current["saved"] = True
             st.rerun()
         except ModelError as error:
@@ -495,7 +495,7 @@ def inspection_page(store, *, admin=False):
             if st.button(t("Retry saving")):
                 try:
                     store.save(current["report"])
-                    register_photo(store, current["report"])
+                    register_photo(store, current["report"], notify=admin)
                     current["saved"] = True
                     st.rerun()
                 except (OSError, sqlite3.Error):
